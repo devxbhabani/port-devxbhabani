@@ -7,6 +7,7 @@ import Manifesto from "./components/Manifesto";
 import Projects from "./components/Projects";
 import TechStack from "./components/TechStack";
 import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 import SmoothScroll from "./components/SmoothScroll";
 import SplashScreen from "./components/SplashScreen";
 import { Analytics } from "@vercel/analytics/react";
@@ -42,9 +43,7 @@ function App() {
 				<Projects />
 				<TechStack />
 				<Contact />
-				<div className="w-full py-6 bg-black text-center text-zinc-600 text-xs font-bold uppercase tracking-widest">
-					Bhabani Sankar Jana © {new Date().getFullYear()}
-				</div>
+				<Footer />
 			</div>
 			<Analytics />
 			<SpeedInsights />

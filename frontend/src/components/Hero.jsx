@@ -1,7 +1,7 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import Navbar from "./Navbar";
 import { GitHubCalendar } from "react-github-calendar";
+import Navbar from "./Navbar";
 
 const MagneticLetter = ({ children, mouseX, mouseY }) => {
 	const ref = useRef(null);
@@ -10,7 +10,7 @@ const MagneticLetter = ({ children, mouseX, mouseY }) => {
 	const ty = useSpring(0, { stiffness: 150, damping: 15, mass: 0.1 });
 
 	useEffect(() => {
-		const handleMouseMove = () => {
+		const handleMove = () => {
 			if (!ref.current) return;
 			const rect = ref.current.getBoundingClientRect();
 			const centerX = rect.left + rect.width / 2;
@@ -20,20 +20,24 @@ const MagneticLetter = ({ children, mouseX, mouseY }) => {
 			const distanceY = mouseY.get() - centerY;
 			const distance = Math.sqrt(distanceX ** 2 + distanceY ** 2);
 
-			const maxDistance = 250;
+			const maxDistance = 180;
 
 			if (distance < maxDistance) {
 				const pullFactor = (maxDistance - distance) / maxDistance;
-				tx.set(distanceX * pullFactor * 0.4);
-				ty.set(distanceY * pullFactor * 0.4);
+				tx.set(distanceX * pullFactor * 0.35);
+				ty.set(distanceY * pullFactor * 0.35);
 			} else {
 				tx.set(0);
 				ty.set(0);
 			}
 		};
 
-		const unsubscribeX = mouseX.on("change", handleMouseMove);
-		return () => unsubscribeX();
+		const unsubX = mouseX.on("change", handleMove);
+		const unsubY = mouseY.on("change", handleMove);
+		return () => {
+			unsubX();
+			unsubY();
+		};
 	}, [mouseX, mouseY, tx, ty]);
 
 	return (
@@ -43,111 +47,188 @@ const MagneticLetter = ({ children, mouseX, mouseY }) => {
 	);
 };
 
-const MagneticText = ({ text, mouseX, mouseY, className }) => {
+const MagneticText = ({ text, mouseX, mouseY, className = "" }) => (
+	<span className={`flex flex-wrap gap-x-[0.22em] ${className}`}>
+		{text.split(" ").map((word, wIdx) => (
+			<span key={wIdx} className="inline-flex whitespace-nowrap">
+				{word.split("").map((char, cIdx) => (
+					<MagneticLetter key={cIdx} mouseX={mouseX} mouseY={mouseY}>
+						{char}
+					</MagneticLetter>
+				))}
+			</span>
+		))}
+	</span>
+);
+
+const ROLES = [
+	"Full-Stack Developer",
+	"AI/ML Engineer",
+	"Embedded Systems Builder",
+];
+
+const TypingRole = () => {
+	const [roleIndex, setRoleIndex] = useState(0);
+	const [displayed, setDisplayed] = useState("");
+	const [isDeleting, setIsDeleting] = useState(false);
+
+	useEffect(() => {
+		const current = ROLES[roleIndex];
+		let timeout;
+
+		if (!isDeleting && displayed.length < current.length) {
+			timeout = setTimeout(() => {
+				setDisplayed(current.slice(0, displayed.length + 1));
+			}, 75);
+		} else if (!isDeleting && displayed.length === current.length) {
+			timeout = setTimeout(() => setIsDeleting(true), 1800);
+		} else if (isDeleting && displayed.length > 0) {
+			timeout = setTimeout(() => {
+				setDisplayed(current.slice(0, displayed.length - 1));
+			}, 40);
+		} else if (isDeleting && displayed.length === 0) {
+			setIsDeleting(false);
+			setRoleIndex((prev) => (prev + 1) % ROLES.length);
+		}
+
+		return () => clearTimeout(timeout);
+	}, [displayed, isDeleting, roleIndex]);
+
 	return (
-		<span className={`flex ${className}`}>
-			{text.split("").map((char, i) => (
-				<MagneticLetter key={i} mouseX={mouseX} mouseY={mouseY}>
-					{char}
-				</MagneticLetter>
-			))}
-		</span>
+		<div className="min-h-[2.2rem] md:min-h-[2.75rem] flex items-center text-xl sm:text-2xl md:text-[1.75rem] font-semibold tracking-tight text-[#2f45c5]">
+			<span>{displayed}</span>
+			<motion.span
+				animate={{ opacity: [1, 1, 0, 0] }}
+				transition={{
+					duration: 0.9,
+					repeat: Infinity,
+					times: [0, 0.5, 0.5, 1],
+				}}
+				className="inline-block ml-0.5 font-normal"
+			>
+				_
+			</motion.span>
+		</div>
 	);
 };
 
 const Hero = () => {
-	const mouseX = useMotionValue(
-		typeof window !== "undefined" ? window.innerWidth / 2 : 0,
-	);
-	const mouseY = useMotionValue(
-		typeof window !== "undefined" ? window.innerHeight / 2 : 0,
-	);
+	const mouseX = useMotionValue(-9999);
+	const mouseY = useMotionValue(-9999);
 
 	const handlePointerMove = (e) => {
 		mouseX.set(e.clientX);
 		mouseY.set(e.clientY);
 	};
 
+	const handlePointerLeave = () => {
+		mouseX.set(-9999);
+		mouseY.set(-9999);
+	};
+
 	return (
-		<div
+		<section
 			id="home"
 			onPointerMove={handlePointerMove}
-			className="relative flex min-h-screen w-full flex-col md:flex-row bg-white overflow-hidden"
+			onPointerLeave={handlePointerLeave}
+			className="relative w-full min-h-screen bg-white flex flex-col justify-center overflow-hidden"
 		>
-			{/* Absolute Huge Typography with Mix-Blend */}
-			{/* Placed before Navbar and right-side content so they can render on top if needed */}
-			<div className="absolute inset-0 pointer-events-none flex flex-col justify-start pt-[18vh] md:pt-[16vh] z-30 mix-blend-difference text-white">
-				<div className="w-full px-4 md:px-8">
-					<h1 className="text-[14vw] md:text-[10vw] leading-[0.75] tracking-[-0.05em] uppercase font-black m-0 p-0 flex flex-col w-full">
-						<span className="block text-left md:text-right mr-5">
-							<MagneticText
-								text="FULL STACK"
-								mouseX={mouseX}
-								mouseY={mouseY}
-								className="justify-start md:justify-end"
-							/>
-						</span>
-						<div className="flex justify-start md:justify-end w-full">
-							<span className="block md:ml-10">
-								<MagneticText
-									text="DEVELOPER"
-									mouseX={mouseX}
-									mouseY={mouseY}
-									className="justify-start md:justify-end"
-								/>
-							</span>
-						</div>
-					</h1>
+			{/* Floating Navigation */}
+			<div className="absolute inset-0 pointer-events-none z-50">
+				<div className="pointer-events-auto">
+					<Navbar />
 				</div>
 			</div>
 
-			{/* Left Column: Canvas Image Placeholder */}
-			<div className="relative h-[40vh] md:h-screen w-full md:w-[40%] overflow-hidden z-10 bg-zinc-900 group">
-				{/* Background Image / Photo Placeholder */}
-				<div className="absolute inset-0 z-0">
-					<img
-						src="/profile.jpg"
-						alt="Bhabanisankar Jana"
-						className="object-cover w-full h-full grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-[1.5s] ease-out"
-					/>
-				</div>
-			</div>
+			{/* Full-Height Right-Side Background Photo (fades smoothly into white on the left side) */}
+			<motion.div
+				initial={{ opacity: 0 }}
+				animate={{ opacity: 1 }}
+				transition={{ duration: 0.9, delay: 0.1 }}
+				className="relative md:absolute md:inset-y-0 md:right-0 w-full md:w-[46%] lg:w-[43%] h-[48vh] sm:h-[54vh] md:h-full z-0 overflow-hidden"
+			>
+				<img
+					src="/hero-photo.jpg"
+					alt="Bhabani Sankar Jana"
+					draggable={false}
+					className="w-full h-full object-cover object-[50%_65%] select-none"
+				/>
+				{/* Desktop: narrow smooth fade on the LEFT edge into the white background */}
+				<div className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-[9%] bg-gradient-to-r from-white via-white/45 to-transparent" />
+				{/* Mobile: smooth fade on the BOTTOM edge into the white text area */}
+				<div className="block md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-white via-white/60 to-transparent" />
+			</motion.div>
 
-			{/* Right Column: Content */}
-			<div className="relative h-auto min-h-[60vh] md:h-screen w-full md:w-[60%] flex flex-col justify-end items-start md:items-end pl-8 pr-4 md:pr-12 z-20 bg-white pb-6 md:pb-10 pt-[25vh] md:pt-0">
-				<div className="w-full flex flex-col items-start md:items-end gap-6 md:gap-8 text-left md:text-right max-w-2xl relative z-40 pointer-events-auto">
-					{/* Status & Bio */}
+			{/* Main Hero Content */}
+			<div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-16 pb-16 pt-6 md:py-24 flex flex-col items-start justify-center">
+				{/* Left Column: Intro, Name, Typing Role, Bio, CTA Buttons */}
+				<div className="w-full md:w-[54%] lg:w-[52%] flex flex-col items-start text-left">
 					<motion.div
+						initial={{ opacity: 0, y: 16 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.6 }}
+						className="flex items-center gap-3 mb-4"
+					>
+						<span className="text-zinc-500 text-lg md:text-xl font-medium tracking-tight">
+							Hello, I'm
+						</span>
+						{/* <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-zinc-200 bg-white shadow-xs">
+							<span className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] animate-pulse" />
+							<span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+								Available
+							</span>
+						</span> */}
+					</motion.div>
+
+					<motion.h1
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.8, delay: 0.2 }}
-						className="flex flex-col items-start md:items-end w-full"
+						transition={{ duration: 0.7, delay: 0.1 }}
+						className="text-[11vw] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-black tracking-[-0.04em] leading-[0.95] text-[#181818] mb-5 select-none"
 					>
-						<div className="flex flex-col md:flex-row items-start md:items-center justify-end gap-4 md:gap-6 bg-white/80 backdrop-blur-sm p-3 rounded-xl w-full">
-							<div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-200 shadow-sm bg-white shrink-0">
-								<span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_12px_rgba(34,197,94,0.5)] block animate-pulse"></span>
-								<span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
-									Available
-								</span>
-							</div>
+						<span className="block">
+							<MagneticText
+								text="Bhabani Sankar"
+								mouseX={mouseX}
+								mouseY={mouseY}
+								className="justify-start"
+							/>
+						</span>
+						<span className="block">
+							<MagneticText
+								text="Jana"
+								mouseX={mouseX}
+								mouseY={mouseY}
+								className="justify-start"
+							/>
+						</span>
+					</motion.h1>
 
-							<p className="text-zinc-500 text-base md:text-lg leading-relaxed font-medium">
-								<span className="text-black font-bold">
-									I'm Bhabani Sankar Jana.
-								</span>{" "}
-								I create modern digital products where full-stack
-								development meets AI, delivering seamless performance
-								and elegant user experiences.
-							</p>
-						</div>
+					<motion.div
+						initial={{ opacity: 0, y: 16 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.7, delay: 0.2 }}
+						className="mb-5"
+					>
+						<TypingRole />
 					</motion.div>
+
+					<motion.p
+						initial={{ opacity: 0, y: 16 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.7, delay: 0.3 }}
+						className="text-zinc-500 text-base md:text-lg leading-relaxed font-medium max-w-md mb-7"
+					>
+						I build fast, dependable digital products where full-stack
+						engineering meets AI, from the database to the last pixel.
+					</motion.p>
 
 					{/* GitHub Calendar */}
 					<motion.div
-						initial={{ opacity: 0, y: 20 }}
+						initial={{ opacity: 0, y: 16 }}
 						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.8, delay: 0.4 }}
-						className="w-full bg-zinc-50 rounded-3xl p-4 md:p-6 border border-zinc-200 shadow-sm [&_svg]:w-full [&_svg]:h-auto relative"
+						transition={{ duration: 0.7, delay: 0.4 }}
+						className="w-full max-w-lg bg-zinc-50 rounded-2xl p-4 border border-zinc-200 shadow-sm [&_svg]:w-full [&_svg]:h-auto relative"
 					>
 						<GitHubCalendar
 							username="devxbhabani"
@@ -159,14 +240,7 @@ const Hero = () => {
 					</motion.div>
 				</div>
 			</div>
-
-			{/* Navbar placed at the end so it renders on top of everything, including the mix-blend text */}
-			<div className="absolute inset-0 pointer-events-none z-50">
-				<div className="pointer-events-auto">
-					<Navbar />
-				</div>
-			</div>
-		</div>
+		</section>
 	);
 };
 

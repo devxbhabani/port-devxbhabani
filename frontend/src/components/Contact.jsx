@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
-import { FaLinkedin, FaGithub, FaInstagram, FaEnvelope } from "react-icons/fa";
 
 const Contact = () => {
 	const [formData, setFormData] = useState({
@@ -49,44 +48,10 @@ const Contact = () => {
 						<span className="block text-outline opacity-50">GET IN</span>
 						<span className="block">TOUCH</span>
 					</h2>
-					<p className="text-zinc-400 text-lg md:text-xl max-w-md font-medium mb-12">
+					<p className="text-zinc-400 text-lg md:text-xl max-w-md font-medium">
 						Have a project in mind, or just want to say hi? Fill out the
 						form, and I'll get back to you as soon as possible.
 					</p>
-					<div className="flex flex-row gap-6 text-zinc-300">
-						<a
-							href="https://linkedin.com/in/bhabanisankarjana"
-							target="_blank"
-							rel="noreferrer"
-							className="hover:text-white hover:scale-110 transition-all"
-						>
-							<FaLinkedin size={28} />
-						</a>
-						<a
-							href="https://github.com/devxbhabani"
-							target="_blank"
-							rel="noreferrer"
-							className="hover:text-white hover:scale-110 transition-all"
-						>
-							<FaGithub size={28} />
-						</a>
-						<a
-							href="https://instagram.com/bsjana_07"
-							target="_blank"
-							rel="noreferrer"
-							className="hover:text-white hover:scale-110 transition-all"
-						>
-							<FaInstagram size={28} />
-						</a>
-						<a
-							href="mailto:bhabanisankarjana05@gmail.com"
-							target="_blank"
-							rel="noreferrer"
-							className="hover:text-white hover:scale-110 transition-all"
-						>
-							<FaEnvelope size={28} />
-						</a>
-					</div>
 				</div>
 
 				<div className="md:w-1/2 flex items-center">
@@ -133,7 +98,7 @@ const Contact = () => {
 							</span>
 							<button
 								type="submit"
-								className="flex items-center justify-center w-16 h-16 rounded-full bg-white text-black hover:scale-110 transition-transform cursor-pointer"
+								className="flex items-center justify-center w-16 h-16 rounded-full bg-white text-[#181818] hover:scale-110 transition-transform cursor-pointer"
 							>
 								<Send size={24} />
 							</button>

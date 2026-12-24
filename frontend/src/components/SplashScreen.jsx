@@ -14,7 +14,7 @@ const SplashScreen = ({ finishLoading }) => {
 
 	return (
 		<motion.div
-			className="fixed inset-0 z-100 flex items-center justify-center bg-[#0a0a0a]"
+			className="fixed inset-0 z-100 flex items-center justify-center bg-black"
 			initial={{ y: 0 }}
 			exit={{ y: "-100%", opacity: 1 }}
 			transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
@@ -38,7 +38,7 @@ const SplashScreen = ({ finishLoading }) => {
 						fontFamily="Arial, sans-serif"
 						fontWeight="900"
 						fontSize="320"
-						fill="#0a0a0a"
+						fill="#181818"
 						textAnchor="middle"
 						dominantBaseline="middle"
 						letterSpacing="-10"

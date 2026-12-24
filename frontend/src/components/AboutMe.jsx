@@ -24,7 +24,7 @@ const AboutMe = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true, margin: "-100px" }}
 						transition={{ duration: 0.6, delay: 0.1 }}
-						className="text-4xl md:text-6xl font-black tracking-tight text-black leading-none"
+						className="text-4xl md:text-6xl font-black tracking-tight text-[#181818] leading-none"
 					>
 						THE ENGINEER
 					</motion.h2>
@@ -40,12 +40,12 @@ const AboutMe = () => {
 						className="text-2xl md:text-3xl lg:text-4xl text-zinc-500 font-medium leading-snug md:leading-snug tracking-tight mb-12"
 					>
 						I’m a{" "}
-						<span className="text-black">
+						<span className="text-[#181818]">
 							Full-Stack Developer and AI/ML enthusiast
 						</span>{" "}
 						passionate about building modern, scalable, and intelligent
 						applications. I enjoy working with{" "}
-						<span className="text-black">
+						<span className="text-[#181818]">
 							React, Node.js, databases, and AI/ML technologies
 						</span>
 						{/* , while continuously learning and turning ideas into
@@ -63,15 +63,15 @@ const AboutMe = () => {
 						className="grid grid-cols-2 gap-8 border-t border-zinc-200 pt-10"
 					>
 						<div className="flex flex-col gap-1">
-							<span className="text-4xl md:text-5xl font-black text-black">
-								17+
+							<span className="text-4xl md:text-5xl font-black text-[#181818]">
+								21+
 							</span>
 							<span className="text-xs uppercase tracking-widest text-zinc-400 font-bold">
 								Projects Built
 							</span>
 						</div>
 						<div className="flex flex-col gap-1">
-							<span className="text-4xl md:text-5xl font-black text-black">
+							<span className="text-4xl md:text-5xl font-black text-[#181818]">
 								100%
 							</span>
 							<span className="text-xs uppercase tracking-widest text-zinc-400 font-bold">

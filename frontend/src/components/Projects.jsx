@@ -201,8 +201,8 @@ const Projects = () => {
 			className="relative w-full bg-white py-24 md:py-32 px-6 overflow-hidden border-t border-zinc-100"
 		>
 			<div className="max-w-7xl mx-auto">
-				<div className="mb-16 md:mb-24">
-					<h2 className="text-[12vw] md:text-[8vw] font-black leading-[0.8] tracking-tighter uppercase text-black">
+				<div className="mb-12 md:mb-16">
+					<h2 className="text-[10vw] md:text-[5vw] font-black leading-[0.9] tracking-tighter uppercase text-[#181818]">
 						<span className="block">Selected</span>
 						<span className="block">Works</span>
 					</h2>
@@ -219,7 +219,7 @@ const Projects = () => {
 					</div>
 				</div>
 
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
 					{projectData.map((project, idx) => (
 						<motion.div
 							key={project.id}
@@ -227,12 +227,12 @@ const Projects = () => {
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true }}
 							transition={{ duration: 0.6, delay: idx * 0.1 }}
-							className="group cursor-pointer"
+							className="group cursor-pointer flex flex-col h-full"
 							onClick={() => setSelectedProject(project)}
 						>
-							<div className="relative aspect-4/3 md:aspect-16/10 overflow-hidden rounded-2xl bg-zinc-100 mb-6 group-hover:shadow-2xl transition-all duration-500">
+							<div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-zinc-100 mb-4 group-hover:shadow-2xl transition-all duration-500">
 								<div className="absolute inset-0 bg-zinc-800 flex items-center justify-center overflow-hidden">
-									<h3 className="text-4xl font-black text-zinc-700 opacity-20 uppercase tracking-tighter scale-150 rotate-12 transition-transform duration-700 group-hover:scale-110">
+									<h3 className="text-3xl font-black text-zinc-700 opacity-20 uppercase tracking-tighter scale-150 rotate-12 transition-transform duration-700 group-hover:scale-110">
 										{project.title}
 									</h3>
 								</div>
@@ -243,18 +243,18 @@ const Projects = () => {
 									className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
 								/>
 
-								<div className="absolute top-6 left-6 z-20 flex gap-2">
-									<span className="px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-bold text-black uppercase tracking-widest">
+								<div className="absolute top-4 left-4 z-20 flex gap-2">
+									<span className="px-2.5 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-bold text-[#181818] uppercase tracking-widest">
 										{project.year}
 									</span>
 								</div>
-								<div className="absolute top-6 right-6 z-20 flex gap-2">
+								<div className="absolute top-4 right-4 z-20 flex gap-2">
 									{project.github !== "#" && (
 										<button
 											onClick={(e) =>
 												handleGithubClick(e, project.github)
 											}
-											className="w-10 h-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-black hover:bg-black hover:text-white transition-all shadow-lg cursor-pointer"
+											className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-[#181818] hover:bg-black hover:text-white transition-all shadow-lg cursor-pointer"
 										>
 											{checkingRepo === project.github ? (
 												<div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
@@ -269,29 +269,27 @@ const Projects = () => {
 											target="_blank"
 											rel="noreferrer"
 											onClick={(e) => e.stopPropagation()}
-											className="w-10 h-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-black hover:bg-black hover:text-white transition-all shadow-lg"
+											className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-[#181818] hover:bg-black hover:text-white transition-all shadow-lg"
 										>
-											<Globe size={18} />
+											<Globe size={16} />
 										</a>
 									)}
 								</div>
 
 								<div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500" />
 							</div>
-							<div className="flex justify-between items-start">
-								<div>
-									<h3 className="text-2xl md:text-3xl font-black uppercase tracking-tighter mb-2 group-hover:text-red-600 transition-colors">
-										{project.title}
-									</h3>
-									<p className="text-zinc-500 text-sm font-medium leading-relaxed max-w-sm">
-										{project.desc}
-									</p>
-								</div>
-								<div className="flex flex-wrap gap-1 max-w-37.5 justify-end">
+							<div className="flex flex-col flex-1">
+								<h3 className="text-xl md:text-2xl font-black uppercase tracking-tighter mb-1.5 text-[#181818] group-hover:text-red-600 transition-colors">
+									{project.title}
+								</h3>
+								<p className="text-zinc-500 text-sm font-medium leading-relaxed line-clamp-2 mb-4">
+									{project.desc}
+								</p>
+								<div className="flex flex-wrap gap-1.5 mt-auto">
 									{project.tags.map((tag) => (
 										<span
 											key={tag}
-											className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest px-2 py-1 border border-zinc-200 rounded"
+											className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest px-2 py-0.5 border border-zinc-200 rounded"
 										>
 											{tag}
 										</span>
@@ -328,7 +326,7 @@ const Projects = () => {
 							{/* Close Button */}
 							<button
 								onClick={() => setSelectedProject(null)}
-								className="absolute top-6 right-6 z-20 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-zinc-900 hover:bg-black hover:text-white transition-all shadow-lg cursor-pointer"
+								className="absolute top-6 right-6 z-20 w-12 h-12 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-[#181818] hover:bg-black hover:text-white transition-all shadow-lg cursor-pointer"
 							>
 								<X size={24} />
 							</button>
@@ -417,7 +415,7 @@ const Projects = () => {
 															}
 															className="w-full flex items-center gap-3 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-zinc-200 group"
 														>
-															<div className="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-900 group-hover:bg-black group-hover:text-white transition-colors">
+															<div className="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center text-[#181818] group-hover:bg-black group-hover:text-white transition-colors">
 																{checkingRepo ===
 																selectedProject.github ? (
 																	<div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
@@ -425,7 +423,7 @@ const Projects = () => {
 																	<GithubIcon />
 																)}
 															</div>
-															<span className="font-bold text-zinc-900">
+															<span className="font-bold text-[#181818]">
 																View Source
 															</span>
 														</button>
@@ -437,7 +435,7 @@ const Projects = () => {
 															rel="noreferrer"
 															className="flex items-center gap-3 p-4 bg-black rounded-xl shadow-sm hover:shadow-lg transition-shadow group"
 														>
-															<div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-colors">
+															<div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#181818] transition-colors">
 																<Globe size={18} />
 															</div>
 															<span className="font-bold text-white">
@@ -452,7 +450,7 @@ const Projects = () => {
 												<h4 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">
 													Timeline
 												</h4>
-												<p className="text-2xl font-black text-zinc-900 tracking-tighter">
+												<p className="text-2xl font-black text-[#181818] tracking-tighter">
 													{selectedProject.year}
 												</p>
 											</div>
@@ -506,7 +504,7 @@ const Projects = () => {
 									<path d="M7 11V7a5 5 0 0 1 10 0v4" />
 								</svg>
 							</div>
-							<h3 className="text-2xl font-black uppercase tracking-tighter text-zinc-900 mb-2">
+							<h3 className="text-2xl font-black uppercase tracking-tighter text-[#181818] mb-2">
 								Repository Private
 							</h3>
 							<p className="text-zinc-500 font-medium mb-8">

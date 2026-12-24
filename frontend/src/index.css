@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+@theme {
+  --color-black: #181818;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

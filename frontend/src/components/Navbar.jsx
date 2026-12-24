@@ -11,13 +11,13 @@ const Navbar = () => {
 		>
 			<a
 				href="#home"
-				className="text-zinc-500 hover:text-black text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
+				className="text-zinc-500 hover:text-[#181818] text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
 			>
 				HOME
 			</a>
 			<a
 				href="#about"
-				className="text-zinc-500 hover:text-black text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
+				className="text-zinc-500 hover:text-[#181818] text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
 			>
 				ME
 			</a>
@@ -25,19 +25,19 @@ const Navbar = () => {
 				href="/resume.pdf"
 				target="_blank"
 				rel="noopener noreferrer"
-				className="text-zinc-500 hover:text-black text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
+				className="text-zinc-500 hover:text-[#181818] text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
 			>
 				RESUME
 			</a>
 			<a
 				href="#projects"
-				className="text-zinc-500 hover:text-black text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
+				className="text-zinc-500 hover:text-[#181818] text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
 			>
 				PROJECTS
 			</a>
 			<a
 				href="#contact"
-				className="text-zinc-500 hover:text-black text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
+				className="text-zinc-500 hover:text-[#181818] text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
 			>
 				GET IN TOUCH
 			</a>

@@ -41,7 +41,7 @@ const Manifesto = () => {
 					<p className="text-zinc-400 uppercase tracking-widest text-xs md:text-sm mb-4 md:mb-6 font-bold">
 						Manifesto
 					</p>
-					<h2 className="text-[7vw] md:text-[2.75vw] leading-[1.1] tracking-tight font-black text-black flex flex-wrap">
+					<h2 className="text-[7vw] md:text-[2.75vw] leading-[1.1] tracking-tight font-black text-[#181818] flex flex-wrap">
 						{words.map((word, i) => {
 							const start = i / words.length;
 							const end = start + 1 / words.length;
