@@ -26,7 +26,7 @@ const Manifesto = () => {
 	// "start start" -> starts when top of section hits top of viewport
 	// "end end" -> finishes when bottom of section hits bottom of viewport
 	const { scrollYProgress } = useScroll({
-		target: containerRef,	
+		target: containerRef,
 		offset: ["start start", "end end"],
 	});
 
@@ -34,14 +34,15 @@ const Manifesto = () => {
 		<section
 			id="manifesto"
 			ref={containerRef}
-			className="relative w-full bg-white h-[250vh]"
+			style={{ fontFamily: "'GeistSans', sans-serif" }}
+			className="relative w-full bg-white dark:bg-[#181818] h-[250vh] transition-colors duration-300"
 		>
 			<div className="sticky top-0 h-screen w-full flex flex-col justify-end pb-[10vh] md:pb-[15vh] px-8 md:px-[10vw] overflow-hidden">
 				<div className="w-full max-w-350">
 					<p className="text-zinc-400 uppercase tracking-widest text-xs md:text-sm mb-4 md:mb-6 font-bold">
 						Manifesto
 					</p>
-					<h2 className="text-[7vw] md:text-[2.75vw] leading-[1.1] tracking-tight font-black text-[#181818] flex flex-wrap">
+					<h2 className="text-[7vw] md:text-[2.75vw] leading-[1.15] tracking-[-0.03em] font-bold text-[#181818] dark:text-white flex flex-wrap transition-colors duration-300">
 						{words.map((word, i) => {
 							const start = i / words.length;
 							const end = start + 1 / words.length;
