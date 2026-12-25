@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { GitHubCalendar } from "react-github-calendar";
 import Navbar from "./Navbar";
+import { useTheme } from "../context/ThemeContext";
 
 const MagneticLetter = ({ children, mouseX, mouseY }) => {
 	const ref = useRef(null);
@@ -95,7 +96,7 @@ const TypingRole = () => {
 	}, [displayed, isDeleting, roleIndex]);
 
 	return (
-		<div className="min-h-[2.2rem] md:min-h-[2.75rem] flex items-center text-xl sm:text-2xl md:text-[1.75rem] font-semibold tracking-tight text-[#2f45c5]">
+		<div className="min-h-[2.2rem] md:min-h-[2.75rem] flex items-center text-xl sm:text-2xl md:text-[1.75rem] font-semibold tracking-tight text-[#2f45c5] dark:text-[#6b82ff] transition-colors duration-300">
 			<span>{displayed}</span>
 			<motion.span
 				animate={{ opacity: [1, 1, 0, 0] }}
@@ -113,6 +114,7 @@ const TypingRole = () => {
 };
 
 const Hero = () => {
+	const { theme } = useTheme();
 	const mouseX = useMotionValue(-9999);
 	const mouseY = useMotionValue(-9999);
 
@@ -131,7 +133,7 @@ const Hero = () => {
 			id="home"
 			onPointerMove={handlePointerMove}
 			onPointerLeave={handlePointerLeave}
-			className="relative w-full min-h-screen bg-white flex flex-col justify-center overflow-hidden"
+			className="relative w-full min-h-screen bg-white dark:bg-[#181818] flex flex-col justify-center overflow-hidden transition-colors duration-300"
 		>
 			{/* Floating Navigation */}
 			<div className="absolute inset-0 pointer-events-none z-50">
@@ -153,10 +155,10 @@ const Hero = () => {
 					draggable={false}
 					className="w-full h-full object-cover object-[50%_65%] select-none"
 				/>
-				{/* Desktop: narrow smooth fade on the LEFT edge into the white background */}
-				<div className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-[9%] bg-gradient-to-r from-white via-white/45 to-transparent" />
-				{/* Mobile: smooth fade on the BOTTOM edge into the white text area */}
-				<div className="block md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-white via-white/60 to-transparent" />
+				{/* Desktop: narrow smooth fade on the LEFT edge into the website background */}
+				<div className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-[9%] bg-linear-to-r from-white via-white/45 dark:from-[#181818] dark:via-[#181818]/50 to-transparent" />
+				{/* Mobile: smooth fade on the BOTTOM edge into the text area */}
+				<div className="block md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-white via-white/60 dark:from-[#181818] dark:via-[#181818]/65 to-transparent" />
 			</motion.div>
 
 			{/* Main Hero Content */}
@@ -169,7 +171,7 @@ const Hero = () => {
 						transition={{ duration: 0.6 }}
 						className="flex items-center gap-3 mb-4"
 					>
-						<span className="text-zinc-500 text-lg md:text-xl font-medium tracking-tight">
+						<span className="text-zinc-500 dark:text-zinc-400 text-lg md:text-xl font-medium tracking-tight transition-colors duration-300">
 							Hello, I'm
 						</span>
 						{/* <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-zinc-200 bg-white shadow-xs">
@@ -184,7 +186,8 @@ const Hero = () => {
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.7, delay: 0.1 }}
-						className="text-[11vw] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-black tracking-[-0.04em] leading-[0.95] text-[#181818] mb-5 select-none"
+						style={{ fontFamily: "'GeistSans', sans-serif" }}
+						className="text-[11vw] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-extrabold tracking-[-0.03em] leading-[0.95] text-[#181818] dark:text-white mb-5 select-none transition-colors duration-300"
 					>
 						<span className="block">
 							<MagneticText
@@ -217,7 +220,7 @@ const Hero = () => {
 						initial={{ opacity: 0, y: 16 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.7, delay: 0.3 }}
-						className="text-zinc-500 text-base md:text-lg leading-relaxed font-medium max-w-md mb-7"
+						className="text-zinc-500 dark:text-zinc-400 text-base md:text-lg leading-relaxed font-medium max-w-md mb-7 transition-colors duration-300"
 					>
 						I build fast, dependable digital products where full-stack
 						engineering meets AI, from the database to the last pixel.
@@ -228,14 +231,45 @@ const Hero = () => {
 						initial={{ opacity: 0, y: 16 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.7, delay: 0.4 }}
-						className="w-full max-w-lg bg-zinc-50 rounded-2xl p-4 border border-zinc-200 shadow-sm [&_svg]:w-full [&_svg]:h-auto relative"
+						className="w-full max-w-xl bg-white dark:bg-[#181818] rounded-lg p-5 sm:p-6 border border-zinc-200 dark:border-zinc-800/80 [&_svg]:w-full [&_svg]:h-auto relative transition-colors duration-300"
 					>
 						<GitHubCalendar
 							username="devxbhabani"
-							colorScheme="light"
-							blockSize={8}
-							blockMargin={3}
-							fontSize={10}
+							colorScheme={theme}
+							theme={{
+								light: [
+									"#ebedf0",
+									"#a7f3d0",
+									"#34d399",
+									"#059669",
+									"#064e3b",
+								],
+								dark: [
+									"#0d1f17",
+									"#064e3b",
+									"#059669",
+									"#10b981",
+									"#34d399",
+								],
+							}}
+							blockSize={12}
+							blockMargin={4}
+							fontSize={12}
+							renderBlock={(block) => {
+								const { x, y, width, height, fill } = block.props;
+								return (
+									<rect
+										key={block.key}
+										x={x}
+										y={y}
+										width={width}
+										height={height}
+										fill={fill}
+									/>
+								);
+							}}
+							showTotalCount={true}
+							showColorLegend={false}
 						/>
 					</motion.div>
 				</div>
