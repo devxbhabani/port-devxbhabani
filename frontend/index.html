@@ -7,8 +7,15 @@
 		<title>devXbhabani</title>
 		<!-- Import ClashGrotesk from Fontshare -->
 		<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@200,300,400,500,600,700&display=swap" rel="stylesheet">
+		<script>
+			(function () {
+				if (localStorage.getItem("theme") !== "light") {
+					document.documentElement.classList.add("dark");
+				}
+			})();
+		</script>
 	</head>
-	<body class="bg-white text-[#181818] font-sans antialiased">
+	<body class="bg-white dark:bg-[#181818] text-[#181818] dark:text-zinc-100 font-sans antialiased transition-colors duration-300">
 		<div id="root"></div>
 		<script type="module" src="/src/main.jsx"></script>
 	</body>

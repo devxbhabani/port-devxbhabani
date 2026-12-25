@@ -1,13 +1,38 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-black: #181818;
 }
 
+@font-face {
+  font-family: 'GeistSans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('geist/fonts/geist-sans/Geist-Variable.woff2') format('woff2');
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  @media (pointer: fine) {
+    html.custom-cursor-active,
+    html.custom-cursor-active body,
+    html.custom-cursor-active a,
+    html.custom-cursor-active button,
+    html.custom-cursor-active [role="button"] {
+      cursor: none !important;
+    }
+
+    html.custom-cursor-active input,
+    html.custom-cursor-active textarea,
+    html.custom-cursor-active select {
+      cursor: text !important;
+    }
   }
 }
 

@@ -5,7 +5,7 @@ const AboutMe = () => {
 	return (
 		<section
 			id="about"
-			className="w-full bg-white py-24 md:py-40 px-6 md:px-12 lg:px-[10vw]"
+			className="w-full bg-white dark:bg-[#181818] py-24 md:py-40 px-6 md:px-12 lg:px-[10vw] transition-colors duration-300"
 		>
 			<div className="max-w-350 mx-auto flex flex-col md:flex-row gap-16 md:gap-24">
 				{/* Left Column: Heading */}
@@ -24,7 +24,7 @@ const AboutMe = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true, margin: "-100px" }}
 						transition={{ duration: 0.6, delay: 0.1 }}
-						className="text-4xl md:text-6xl font-black tracking-tight text-[#181818] leading-none"
+						className="text-4xl md:text-6xl font-black tracking-tight text-[#181818] dark:text-white leading-none transition-colors duration-300"
 					>
 						THE ENGINEER
 					</motion.h2>
@@ -37,15 +37,15 @@ const AboutMe = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true, margin: "-100px" }}
 						transition={{ duration: 0.8, delay: 0.2 }}
-						className="text-2xl md:text-3xl lg:text-4xl text-zinc-500 font-medium leading-snug md:leading-snug tracking-tight mb-12"
+						className="text-2xl md:text-3xl lg:text-4xl text-zinc-500 dark:text-zinc-400 font-medium leading-snug md:leading-snug tracking-tight mb-12 transition-colors duration-300"
 					>
 						I’m a{" "}
-						<span className="text-[#181818]">
+						<span className="text-[#181818] dark:text-white">
 							Full-Stack Developer and AI/ML enthusiast
 						</span>{" "}
 						passionate about building modern, scalable, and intelligent
 						applications. I enjoy working with{" "}
-						<span className="text-[#181818]">
+						<span className="text-[#181818] dark:text-white">
 							React, Node.js, databases, and AI/ML technologies
 						</span>
 						{/* , while continuously learning and turning ideas into
@@ -60,10 +60,10 @@ const AboutMe = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true, margin: "-100px" }}
 						transition={{ duration: 0.8, delay: 0.4 }}
-						className="grid grid-cols-2 gap-8 border-t border-zinc-200 pt-10"
+						className="grid grid-cols-2 gap-8 border-t border-zinc-200 dark:border-zinc-800 pt-10 transition-colors duration-300"
 					>
 						<div className="flex flex-col gap-1">
-							<span className="text-4xl md:text-5xl font-black text-[#181818]">
+							<span className="text-4xl md:text-5xl font-black text-[#181818] dark:text-white">
 								21+
 							</span>
 							<span className="text-xs uppercase tracking-widest text-zinc-400 font-bold">
@@ -71,7 +71,7 @@ const AboutMe = () => {
 							</span>
 						</div>
 						<div className="flex flex-col gap-1">
-							<span className="text-4xl md:text-5xl font-black text-[#181818]">
+							<span className="text-4xl md:text-5xl font-black text-[#181818] dark:text-white">
 								100%
 							</span>
 							<span className="text-xs uppercase tracking-widest text-zinc-400 font-bold">

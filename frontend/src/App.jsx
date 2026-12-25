@@ -10,6 +10,9 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import SmoothScroll from "./components/SmoothScroll";
 import SplashScreen from "./components/SplashScreen";
+import ThemeToggle from "./components/ThemeToggle";
+import CustomCursor from "./components/CustomCursor";
+import { ThemeProvider } from "./context/ThemeContext";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
@@ -26,28 +29,33 @@ function App() {
 	}, [isLoading]);
 
 	return (
-		<SmoothScroll>
-			<AnimatePresence mode="wait">
-				{isLoading && (
-					<SplashScreen
-						key="splash"
-						finishLoading={() => setIsLoading(false)}
-					/>
-				)}
-			</AnimatePresence>
+		<ThemeProvider>
+			<SmoothScroll>
+				<AnimatePresence mode="wait">
+					{isLoading && (
+						<SplashScreen
+							key="splash"
+							finishLoading={() => setIsLoading(false)}
+						/>
+					)}
+				</AnimatePresence>
 
-			<div className="relative w-full selection:bg-red-600 selection:text-white">
-				<Hero />
-				<AboutMe />
-				<Manifesto />
-				<Projects />
-				<TechStack />
-				<Contact />
-				<Footer />
-			</div>
-			<Analytics />
-			<SpeedInsights />
-		</SmoothScroll>
+				<CustomCursor />
+				<ThemeToggle />
+
+				<div className="relative w-full selection:bg-red-600 selection:text-white">
+					<Hero />
+					<AboutMe />
+					<Manifesto />
+					<Projects />
+					<TechStack />
+					<Contact />
+					<Footer />
+				</div>
+				<Analytics />
+				<SpeedInsights />
+			</SmoothScroll>
+		</ThemeProvider>
 	);
 }
 
