@@ -89,24 +89,53 @@ const socials = [
 	},
 ];
 
+const fireflies = [
+	// Left side
+	{ left: "5%", top: "74%", size: 6, x: [0, 26, -10, 18, 0], y: [0, -28, -12, -36, 0], duration: 10, delay: 0 },
+	{ left: "14%", top: "34%", size: 4, x: [0, -20, 18, -8, 0], y: [0, 22, -16, 10, 0], duration: 12, delay: 1.4 },
+	{ left: "23%", top: "62%", size: 5, x: [0, 32, 12, -18, 0], y: [0, -20, -34, -8, 0], duration: 9, delay: 2.2 },
+	// Center bottom
+	{ left: "41%", top: "84%", size: 4, x: [0, 24, -14, 8, 0], y: [0, -18, -8, -24, 0], duration: 11, delay: 0.7 },
+	{ left: "57%", top: "80%", size: 4, x: [0, -22, 14, -6, 0], y: [0, -22, -10, -18, 0], duration: 10.5, delay: 1.8 },
+	// Right side
+	{ left: "73%", top: "66%", size: 5, x: [0, -26, 14, -12, 0], y: [0, -26, -10, -32, 0], duration: 9.5, delay: 0.4 },
+	{ left: "79%", top: "28%", size: 4, x: [0, 24, -16, 12, 0], y: [0, 26, 8, -14, 0], duration: 13, delay: 2.6 },
+	{ left: "86%", top: "74%", size: 6, x: [0, -30, -8, 16, 0], y: [0, -24, -38, -12, 0], duration: 11.5, delay: 1.1 },
+	{ left: "92%", top: "42%", size: 5, x: [0, -22, 10, -16, 0], y: [0, 20, -18, 8, 0], duration: 10, delay: 3.0 },
+	{ left: "95%", top: "80%", size: 4, x: [0, -28, -12, 6, 0], y: [0, -30, -16, -8, 0], duration: 12.5, delay: 0.9 },
+	{ left: "68%", top: "22%", size: 4, x: [0, 20, -14, 10, 0], y: [0, 18, -12, 24, 0], duration: 14, delay: 2.0 },
+];
+
 const Footer = () => {
 	return (
 		<footer className="relative w-full bg-black text-white pt-14 pb-16 px-6 border-t border-zinc-800/70 overflow-hidden">
-			{/* Subtle warm ambient sparkles */}
-			<span
-				aria-hidden="true"
-				className="pointer-events-none absolute bottom-10 left-[4%] w-1.5 h-1.5 rounded-full bg-[#e6c86e] shadow-[0_0_12px_3px_rgba(230,200,110,0.65)] opacity-80 animate-pulse"
-			/>
-			<span
-				aria-hidden="true"
-				className="pointer-events-none absolute bottom-6 left-[44%] w-1 h-1 rounded-full bg-[#e6c86e] shadow-[0_0_10px_2px_rgba(230,200,110,0.55)] opacity-60 animate-pulse"
-				style={{ animationDelay: "0.7s" }}
-			/>
-			<span
-				aria-hidden="true"
-				className="pointer-events-none absolute bottom-7 right-[41%] w-1 h-1 rounded-full bg-[#e6c86e] shadow-[0_0_10px_2px_rgba(230,200,110,0.55)] opacity-70 animate-pulse"
-				style={{ animationDelay: "1.3s" }}
-			/>
+			{/* Floating warm glowworm dots */}
+			{fireflies.map((dot, idx) => (
+				<motion.span
+					key={idx}
+					aria-hidden="true"
+					style={{
+						left: dot.left,
+						top: dot.top,
+						width: dot.size,
+						height: dot.size,
+					}}
+					initial={{ opacity: 0.25 }}
+					animate={{
+						x: dot.x,
+						y: dot.y,
+						opacity: [0.2, 0.95, 0.35, 0.85, 0.2],
+						scale: [0.85, 1.3, 0.9, 1.15, 0.85],
+					}}
+					transition={{
+						duration: dot.duration,
+						delay: dot.delay,
+						repeat: Infinity,
+						ease: "easeInOut",
+					}}
+					className="pointer-events-none absolute rounded-full bg-[#f0d377] shadow-[0_0_12px_3px_rgba(240,211,119,0.7)]"
+				/>
+			))}
 
 			<div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
 				{/* Handwritten Signature */}
