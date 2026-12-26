@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const Navbar = () => {
 	const { pathname } = useLocation();
-	const onProjectsPage = pathname === "/projects";
+	const onProjectsPage = pathname.startsWith("/projects");
 
 	const linkClass = (active = false) =>
 		`text-xs md:text-sm font-bold transition-colors uppercase tracking-widest whitespace-nowrap ${

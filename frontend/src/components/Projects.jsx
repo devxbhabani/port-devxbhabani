@@ -1,23 +1,19 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Globe } from "lucide-react";
-import {
-	GithubIcon,
-	ProjectModal,
-	PrivateRepoModal,
-} from "./ProjectModal";
+import { ArrowUpRight, Globe, Star } from "lucide-react";
+import { GithubIcon, PrivateRepoModal } from "./ProjectModal";
 import { useGithubRepoCheck } from "../hooks/useGithubRepoCheck";
 import { projects, featuredProjects } from "../data/projects";
 
 const Projects = () => {
-	const [selectedProject, setSelectedProject] = useState(null);
+	const navigate = useNavigate();
 	const { privateModal, setPrivateModal, checkingRepo, handleGithubClick } =
 		useGithubRepoCheck();
 
-	// Lock body scroll when modal is open
+	// Lock body scroll when private repo modal is open
 	useEffect(() => {
-		if (selectedProject || privateModal) {
+		if (privateModal) {
 			document.body.style.overflow = "hidden";
 		} else {
 			document.body.style.overflow = "auto";
@@ -25,7 +21,7 @@ const Projects = () => {
 		return () => {
 			document.body.style.overflow = "auto";
 		};
-	}, [selectedProject, privateModal]);
+	}, [privateModal]);
 
 	return (
 		<section
@@ -48,8 +44,9 @@ const Projects = () => {
 							<div className="flex items-center gap-2 text-sm font-bold tracking-widest text-zinc-400 uppercase">
 								<span className="w-10 h-px bg-zinc-200 dark:bg-zinc-700"></span>
 								{featuredProjects.length} Featured
+								<span className="w-10 h-px bg-zinc-200 dark:bg-zinc-700"></span>
 							</div>
-							<Link
+							{/* <Link
 								to="/projects"
 								className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-700 text-[#181818] dark:text-white hover:bg-[#181818] hover:text-white dark:hover:bg-white dark:hover:text-[#181818] transition-all duration-200 group"
 							>
@@ -58,7 +55,7 @@ const Projects = () => {
 									size={14}
 									className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
 								/>
-							</Link>
+							</Link> */}
 						</div>
 					</div>
 				</div>
@@ -73,7 +70,7 @@ const Projects = () => {
 							transition={{ duration: 0.6, delay: idx * 0.1 }}
 							className="group cursor-pointer flex flex-col h-full"
 							data-cursor="arrow"
-							onClick={() => setSelectedProject(project)}
+							onClick={() => navigate(`/projects/${project.slug}`)}
 						>
 							<div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900 mb-4 group-hover:shadow-2xl transition-all duration-500">
 								<div className="absolute inset-0 bg-zinc-800 flex items-center justify-center overflow-hidden">
@@ -89,9 +86,6 @@ const Projects = () => {
 								/>
 
 								<div className="absolute top-4 left-4 z-20 flex gap-2">
-									<span className="px-2.5 py-1 bg-[#181818]/90 text-white backdrop-blur-md rounded-full text-[10px] font-bold uppercase tracking-widest">
-										Featured
-									</span>
 									<span className="px-2.5 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-bold text-[#181818] uppercase tracking-widest">
 										{project.year}
 									</span>
@@ -127,9 +121,17 @@ const Projects = () => {
 								<div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500" />
 							</div>
 							<div className="flex flex-col flex-1">
-								<h3 className="text-xl md:text-2xl font-black uppercase tracking-tighter mb-1.5 text-[#181818] dark:text-white group-hover:text-red-600 transition-colors">
-									{project.title}
-								</h3>
+								<div className="flex items-center justify-between gap-2 mb-1.5">
+									<div className="flex items-center gap-2 min-w-0">
+										<h3 className="text-xl md:text-2xl font-black uppercase tracking-tighter text-[#181818] dark:text-white group-hover:text-red-600 transition-colors truncate">
+											{project.title}
+										</h3>
+										<span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 text-sky-600 dark:bg-[#0e3247] dark:text-sky-400 shrink-0">
+											<Star size={10} className="fill-current" />
+											Featured
+										</span>
+									</div>
+								</div>
 								<p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium leading-relaxed line-clamp-2 mb-4">
 									{project.desc}
 								</p>
@@ -154,7 +156,7 @@ const Projects = () => {
 						to="/projects"
 						className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#181818] dark:bg-white text-white dark:text-[#181818] text-xs font-bold uppercase tracking-widest hover:scale-[1.03] hover:shadow-lg transition-all duration-200 group"
 					>
-						Explore all {projects.length} projects
+						Explore all projects
 						<ArrowUpRight
 							size={15}
 							className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -163,12 +165,6 @@ const Projects = () => {
 				</div>
 			</div>
 
-			<ProjectModal
-				project={selectedProject}
-				onClose={() => setSelectedProject(null)}
-				onGithubClick={handleGithubClick}
-				checkingRepo={checkingRepo}
-			/>
 			<PrivateRepoModal
 				open={privateModal}
 				onClose={() => setPrivateModal(false)}

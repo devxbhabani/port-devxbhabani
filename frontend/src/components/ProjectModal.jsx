@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Globe, X } from "lucide-react";
+import { Globe, Star, X } from "lucide-react";
 
 export const GithubIcon = ({ size = 18 }) => (
 	<svg
@@ -79,7 +79,8 @@ export const ProjectModal = ({
 							<div className="absolute bottom-8 left-8 right-8">
 								<div className="flex flex-wrap items-center gap-2 mb-4">
 									{project.featured && (
-										<span className="px-3 py-1 bg-white text-[#181818] text-[10px] font-bold uppercase tracking-widest rounded-full">
+										<span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#0e3247] text-sky-400 text-[10px] font-semibold rounded-full">
+											<Star size={10} className="fill-current" />
 											Featured
 										</span>
 									)}

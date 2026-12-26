@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
 	ArrowLeft,
@@ -12,11 +12,7 @@ import {
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import {
-	GithubIcon,
-	ProjectModal,
-	PrivateRepoModal,
-} from "../components/ProjectModal";
+import { GithubIcon, PrivateRepoModal } from "../components/ProjectModal";
 import { useGithubRepoCheck } from "../hooks/useGithubRepoCheck";
 import { projects } from "../data/projects";
 
@@ -111,7 +107,7 @@ const ProjectThumb = ({ project }) => {
 const StatusBadge = ({ status }) => {
 	if (status === "Featured") {
 		return (
-			<span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/25 shrink-0">
+			<span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-600 dark:bg-[#0e3247] dark:text-sky-400 shrink-0">
 				<Star size={10} className="fill-current" />
 				Featured
 			</span>
@@ -132,15 +128,15 @@ const StatusBadge = ({ status }) => {
 };
 
 const ProjectsPage = () => {
+	const navigate = useNavigate();
 	const [activeFilter, setActiveFilter] = useState("All");
 	const [viewMode, setViewMode] = useState("grid"); // "grid" | "list"
-	const [selectedProject, setSelectedProject] = useState(null);
 	const { privateModal, setPrivateModal, checkingRepo, handleGithubClick } =
 		useGithubRepoCheck();
 
-	// Lock body scroll when a modal is open
+	// Lock body scroll when private repo modal is open
 	useEffect(() => {
-		if (selectedProject || privateModal) {
+		if (privateModal) {
 			document.body.style.overflow = "hidden";
 		} else {
 			document.body.style.overflow = "auto";
@@ -148,7 +144,7 @@ const ProjectsPage = () => {
 		return () => {
 			document.body.style.overflow = "auto";
 		};
-	}, [selectedProject, privateModal]);
+	}, [privateModal]);
 
 	const filtered = useMemo(() => {
 		if (activeFilter === "All") return projects;
@@ -288,7 +284,7 @@ const ProjectsPage = () => {
 								animate={{ opacity: 1, y: 0 }}
 								transition={{ duration: 0.35, delay: idx * 0.03 }}
 								data-cursor="arrow"
-								onClick={() => setSelectedProject(project)}
+								onClick={() => navigate(`/projects/${project.slug}`)}
 								className="group cursor-pointer flex flex-col"
 							>
 								<ProjectThumb project={project} />
@@ -324,7 +320,7 @@ const ProjectsPage = () => {
 								animate={{ opacity: 1, y: 0 }}
 								transition={{ duration: 0.3, delay: idx * 0.02 }}
 								data-cursor="arrow"
-								onClick={() => setSelectedProject(project)}
+								onClick={() => navigate(`/projects/${project.slug}`)}
 								className="group py-6 px-3 -mx-3 rounded-2xl cursor-pointer hover:bg-zinc-50 dark:hover:bg-[#1f1f1f]/80 transition-colors duration-200"
 							>
 								<div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
@@ -414,12 +410,6 @@ const ProjectsPage = () => {
 
 			<Footer />
 
-			<ProjectModal
-				project={selectedProject}
-				onClose={() => setSelectedProject(null)}
-				onGithubClick={handleGithubClick}
-				checkingRepo={checkingRepo}
-			/>
 			<PrivateRepoModal
 				open={privateModal}
 				onClose={() => setPrivateModal(false)}
