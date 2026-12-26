@@ -1,46 +1,45 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 
 const Navbar = () => {
+	const { pathname } = useLocation();
+	const onProjectsPage = pathname === "/projects";
+
+	const linkClass = (active = false) =>
+		`text-xs md:text-sm font-bold transition-colors uppercase tracking-widest whitespace-nowrap ${
+			active
+				? "text-[#181818] dark:text-white"
+				: "text-zinc-500 dark:text-zinc-400 hover:text-[#181818] dark:hover:text-white"
+		}`;
+
 	return (
 		<motion.nav
 			initial={{ y: -50, opacity: 0 }}
 			animate={{ y: 0, opacity: 1 }}
 			transition={{ duration: 0.8, delay: 0.2 }}
-			className="absolute top-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-6 md:gap-12 px-8 py-4 rounded-full bg-white dark:bg-[#1f1f1f]/90 dark:backdrop-blur-md border border-zinc-200 dark:border-zinc-800 shadow-md transition-colors duration-300"
+			className="absolute top-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-5 sm:gap-7 md:gap-12 px-6 sm:px-8 py-4 rounded-full bg-white dark:bg-[#1f1f1f]/90 dark:backdrop-blur-md border border-zinc-200 dark:border-zinc-800 shadow-md transition-colors duration-300"
 		>
-			<a
-				href="#home"
-				className="text-zinc-500 dark:text-zinc-400 hover:text-[#181818] dark:hover:text-white text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
-			>
+			<Link to="/#home" className={linkClass(pathname === "/")}>
 				HOME
-			</a>
-			<a
-				href="#about"
-				className="text-zinc-500 dark:text-zinc-400 hover:text-[#181818] dark:hover:text-white text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
-			>
+			</Link>
+			<Link to="/#about" className={linkClass(false)}>
 				ME
-			</a>
+			</Link>
 			<a
 				href="/resume.pdf"
 				target="_blank"
 				rel="noopener noreferrer"
-				className="text-zinc-500 dark:text-zinc-400 hover:text-[#181818] dark:hover:text-white text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
+				className={linkClass(false)}
 			>
 				RESUME
 			</a>
-			<a
-				href="#projects"
-				className="text-zinc-500 dark:text-zinc-400 hover:text-[#181818] dark:hover:text-white text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
-			>
+			<Link to="/projects" className={linkClass(onProjectsPage)}>
 				PROJECTS
-			</a>
-			<a
-				href="#contact"
-				className="text-zinc-500 dark:text-zinc-400 hover:text-[#181818] dark:hover:text-white text-xs md:text-sm font-bold transition-colors uppercase tracking-widest"
-			>
+			</Link>
+			<Link to="/#contact" className={linkClass(false)}>
 				GET IN TOUCH
-			</a>
+			</Link>
 		</motion.nav>
 	);
 };
