@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const GmailIcon = () => (
@@ -107,6 +107,9 @@ const fireflies = [
 ];
 
 const Footer = () => {
+	const sigRef = useRef(null);
+	const sigInView = useInView(sigRef, { once: false, amount: 0.35 });
+
 	return (
 		<footer className="relative w-full bg-black text-white pt-14 pb-16 px-6 border-t border-zinc-800/70 overflow-hidden">
 			{/* Floating warm glowworm dots */}
@@ -138,17 +141,55 @@ const Footer = () => {
 			))}
 
 			<div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
-				{/* Handwritten Signature */}
-				<motion.img
-					src="/signature.png"
-					alt="Bhabani Sankar"
-					draggable={false}
-					initial={{ opacity: 0, y: 12 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.6 }}
-					className="h-10 sm:h-12 md:h-14 w-auto object-contain select-none mb-4"
-				/>
+				{/* Handwritten Signature with left-to-right writing reveal */}
+				<div ref={sigRef} className="relative inline-block mb-4">
+					{/* Invisible spacer reserves exact dimensions for reliable in-view detection */}
+					<img
+						src="/signature.png"
+						alt=""
+						aria-hidden="true"
+						draggable={false}
+						className="h-10 sm:h-12 md:h-14 w-auto object-contain select-none opacity-0 pointer-events-none block"
+					/>
+					{/* Mask expanding left-to-right to reveal signature smoothly */}
+					<motion.div
+						initial={{ width: "0%" }}
+						animate={{ width: sigInView ? "100%" : "0%" }}
+						transition={
+							sigInView
+								? { duration: 2.2, ease: [0.35, 0.05, 0.25, 1] }
+								: { duration: 0 }
+						}
+						className="absolute inset-y-0 left-0 overflow-hidden"
+					>
+						<img
+							src="/signature.png"
+							alt="Bhabani Sankar"
+							draggable={false}
+							className="h-10 sm:h-12 md:h-14 w-auto max-w-none object-contain select-none block"
+						/>
+					</motion.div>
+					{/* Soft pen-tip light sweep synced with the reveal */}
+					<motion.span
+						aria-hidden="true"
+						initial={{ left: "0%", opacity: 0 }}
+						animate={
+							sigInView
+								? { left: "100%", opacity: [0, 0.9, 0.9, 0] }
+								: { left: "0%", opacity: 0 }
+						}
+						transition={
+							sigInView
+								? {
+										duration: 2.2,
+										ease: [0.35, 0.05, 0.25, 1],
+										opacity: { duration: 2.2, times: [0, 0.08, 0.88, 1] },
+									}
+								: { duration: 0 }
+						}
+						className="pointer-events-none absolute top-0 -translate-x-1/2 h-full w-4 bg-gradient-to-r from-transparent via-white/35 to-transparent blur-[3px]"
+					/>
+				</div>
 
 				<p className="text-zinc-500 text-sm font-medium mb-10">
 					Thanks for visiting.
