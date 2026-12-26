@@ -1,11 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+import {
+	motion,
+	useMotionValue,
+	useSpring,
+	AnimatePresence,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useTheme } from "../context/ThemeContext";
 
 const CustomCursor = () => {
+	const { isDark } = useTheme();
 	const [enabled, setEnabled] = useState(false);
 	const [visible, setVisible] = useState(false);
-	const [mode, setMode] = useState("default"); // "default" | "pointer" | "view" | "arrow" | "text"
+	const [mode, setMode] = useState("default"); // "default" | "pointer" | "arrow" | "text"
 	const [pressed, setPressed] = useState(false);
 
 	const rawX = useMotionValue(-100);
@@ -36,7 +43,11 @@ const CustomCursor = () => {
 
 		const getMode = (target) => {
 			if (!target || !(target instanceof Element)) return "default";
-			if (target.closest("input, textarea, select, [contenteditable='true']")) {
+			if (
+				target.closest(
+					"input, textarea, select, [contenteditable='true']",
+				)
+			) {
 				return "text";
 			}
 			const custom = target.closest("[data-cursor]");
@@ -76,17 +87,30 @@ const CustomCursor = () => {
 	if (!enabled) return null;
 
 	const ringSize =
-		mode === "view"
-			? 60
-			: mode === "arrow"
-				? 36
-				: mode === "pointer"
-					? 38
-					: mode === "text"
-						? 14
-						: 26;
+		mode === "arrow"
+			? 36
+			: mode === "pointer"
+				? 38
+				: mode === "text"
+					? 14
+					: 26;
 
-	const showLabel = mode === "view" || mode === "arrow";
+	const showArrow = mode === "arrow";
+
+	const ringBg =
+		mode === "arrow"
+			? isDark
+				? "rgba(24, 24, 24, 0.72)"
+				: "rgba(255, 255, 255, 0.82)"
+			: mode === "pointer"
+				? isDark
+					? "rgba(255, 255, 255, 0.12)"
+					: "rgba(24, 24, 24, 0.08)"
+				: "rgba(0, 0, 0, 0)";
+
+	const ringBorder = isDark
+		? "rgba(255, 255, 255, 0.75)"
+		: "rgba(24, 24, 24, 0.75)";
 
 	return (
 		<div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
@@ -103,18 +127,8 @@ const CustomCursor = () => {
 					height: ringSize,
 					opacity: !visible || mode === "text" ? 0 : 1,
 					scale: pressed ? 0.84 : 1,
-					backgroundColor:
-						mode === "view"
-							? "#ffffff"
-							: mode === "arrow"
-								? "rgba(255, 255, 255, 0.14)"
-								: mode === "pointer"
-									? "rgba(255, 255, 255, 0.1)"
-									: "rgba(255, 255, 255, 0)",
-					borderColor:
-						mode === "view"
-							? "rgba(255, 255, 255, 1)"
-							: "rgba(255, 255, 255, 0.7)",
+					backgroundColor: ringBg,
+					borderColor: ringBorder,
 				}}
 				transition={{
 					width: { type: "spring", stiffness: 360, damping: 28 },
@@ -124,30 +138,21 @@ const CustomCursor = () => {
 					backgroundColor: { duration: 0.18 },
 					borderColor: { duration: 0.18 },
 				}}
-				className="fixed top-0 left-0 rounded-full border mix-blend-difference flex items-center justify-center"
+				className={`fixed top-0 left-0 rounded-full border flex items-center justify-center ${
+					showArrow ? "backdrop-blur-xs shadow-sm" : ""
+				}`}
 			>
 				<AnimatePresence mode="wait">
-					{mode === "view" && (
-						<motion.span
-							key="view"
-							initial={{ opacity: 0, scale: 0.6 }}
-							animate={{ opacity: 1, scale: 1 }}
-							exit={{ opacity: 0, scale: 0.6 }}
-							transition={{ duration: 0.15 }}
-							style={{ fontFamily: "'GeistSans', sans-serif" }}
-							className="text-[9.5px] font-bold tracking-[0.14em] uppercase text-black select-none"
-						>
-							View
-						</motion.span>
-					)}
-					{mode === "arrow" && (
+					{showArrow && (
 						<motion.span
 							key="arrow"
 							initial={{ opacity: 0, scale: 0.5, rotate: -15 }}
 							animate={{ opacity: 1, scale: 1, rotate: 0 }}
 							exit={{ opacity: 0, scale: 0.5 }}
 							transition={{ duration: 0.15 }}
-							className="text-white flex items-center justify-center"
+							className={`flex items-center justify-center ${
+								isDark ? "text-white" : "text-[#181818]"
+							}`}
 						>
 							<ArrowUpRight size={14} strokeWidth={2.2} />
 						</motion.span>
@@ -164,14 +169,16 @@ const CustomCursor = () => {
 					translateY: "-50%",
 				}}
 				animate={{
-					opacity: !visible || showLabel || mode === "text" ? 0 : 1,
+					opacity: !visible || showArrow || mode === "text" ? 0 : 1,
 					scale: pressed ? 1.4 : mode === "pointer" ? 0.55 : 1,
+					backgroundColor: isDark ? "#ffffff" : "#181818",
 				}}
 				transition={{
 					opacity: { duration: 0.15 },
 					scale: { type: "spring", stiffness: 500, damping: 28 },
+					backgroundColor: { duration: 0.18 },
 				}}
-				className="fixed top-0 left-0 w-1 h-1 rounded-full bg-white mix-blend-difference"
+				className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full"
 			/>
 		</div>
 	);
