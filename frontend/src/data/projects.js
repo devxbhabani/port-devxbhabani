@@ -254,6 +254,61 @@ export const projects = [
 			"Express.js REST API + Auth Middleware",
 			"MongoDB + Mongoose (Users & Watchlists)",
 		],
+		mermaid: `flowchart TB
+    User["User Browser"]
+
+    subgraph Hosting_FE["Frontend Hosting (Vercel)"]
+        subgraph FE["React 19 + Vite SPA (movieLand-frontend)"]
+            Router["React Router DOM (App.jsx)"]
+            Pages["Feature Pages & Components<br/>(Home, Global Movies/TV, Indian Cinema,<br/>Genres, Details, Person, Watchlist, Auth)"]
+            Shell["Shared Shell<br/>(Navbar, Footer, ScrollToTop,<br/>SessionExpiredModal, Lenis)"]
+            Context["MovieState Context API<br/>(movieContext.js / MovieState.jsx)"]
+            Storage[("localStorage<br/>(JWT Token)")]
+        end
+    end
+
+    subgraph External["External Services"]
+        TMDB["TMDB API v3<br/>(Movies, TV, Seasons, Episodes,<br/>Credits, Genres, Videos, Providers)"]
+        YT["YouTube Embed<br/>(Trailers & Teasers)"]
+        Analytics["Vercel Analytics"]
+    end
+
+    subgraph Hosting_BE["Backend Hosting (Render)"]
+        subgraph BE["Express 5 REST API (backend/server.js)"]
+            CORS["CORS & JSON Middleware"]
+            AuthMW["JWT Auth Middleware<br/>(middleware/auth.js)"]
+            AuthRoute["/api/auth<br/>(signup, login, getuser)"]
+            WatchlistRoute["/api/watchlist<br/>(GET, POST /add, DELETE /:movieId)"]
+            WatchedRoute["/api/watched<br/>(GET, POST /add, DELETE /:movieId)"]
+            Model["Mongoose User Model<br/>(name, email, password,<br/>watchlist, watched)"]
+        end
+    end
+
+    DB[("MongoDB<br/>(via Mongoose / db.js)")]
+
+    User --> Router
+    Router --> Pages
+    Router --> Shell
+    Pages --> Context
+    Shell --> Context
+    Pages -->|"Embed key"| YT
+    FE -.->|"Telemetry"| Analytics
+
+    Context <-->|"Read / Write JWT"| Storage
+    Context -->|"GET + Bearer VITE_TMDB_BEARER"| TMDB
+    Context -->|"REST + Bearer JWT (VITE_API_URL)"| CORS
+    Pages -->|"Login / Signup / Get User"| CORS
+
+    CORS --> AuthRoute
+    CORS --> AuthMW
+    AuthRoute -->|"GET /getuser"| AuthMW
+    AuthMW --> WatchlistRoute
+    AuthMW --> WatchedRoute
+
+    AuthRoute --> Model
+    WatchlistRoute --> Model
+    WatchedRoute --> Model
+    Model <-->|"MONGO_URI"| DB`,
 		challenges:
 			"Structuring external and database movie metadata so catalog browsing and episode detail pages stay fast and responsive across mobile and desktop screens.",
 		image: "/projects/movieland.png",
@@ -727,6 +782,48 @@ export const projects = [
 			"ONNX FP32/FP16 & INT8 Export",
 			"Raspberry Pi 5 / ESP32-CAM + Live Dashboards",
 		],
+		mermaid: `flowchart TB
+    subgraph DataPipe["Offline Training & Edge Optimization Pipeline"]
+        Z["Zenodo TUD-GV Dataset (1,501 Images / 8,181 Boxes)"] --> DL["download_dataset.py (MD5 Verify & Extract)"]
+        DL --> IN["inspect_dataset.py (Format, Boxes & Duplicate Audit)"]
+        IN --> PP["convert_annotations.py + preprocess.py (Cleaned Dataset)"]
+        PP --> SP["split_dataset.py (Sequence-Disjoint 70/20/10 + data.yaml)"]
+        SP --> TR["train.py (YOLO11n + Waterbody Augmentations)"]
+        TR --> EV["evaluate.py (Test mAP, Confusion Matrix & Scale Errors)"]
+        TR --> EX["export_model.py (best.pt -> best.onnx / best_int8.onnx)"]
+    end
+
+    subgraph Sources["Live Video & Telemetry Sources"]
+        ESP["ESP32-CAM IP (:81/stream, /stream, /capture)"]
+        CAM["USB Webcam / Pi 5 CSI Camera (libcamerify)"]
+        VID["Demo Test Images / Video File"]
+        GPS["GPS Sources (gpsd, NMEA Serial, Browser GPS, IP Fallback)"]
+        SYS["Host Telemetry (CPU, RAM, Pi 5 Temp via psutil)"]
+    end
+
+    subgraph Runtime["Real-Time Inference & Control Server (inference/dashboard2.py)"]
+        ENG["TelemetryFeedController (YOLO11 best.onnx / best.pt)"]
+        HTTP["ThreadingHTTPServer (:8051)"]
+        ENG --> HTTP
+    end
+
+    subgraph UI["AquaWatch Dashboard 2 UI (White & Green Theme)"]
+        FEED["Live AI Feed (/video_feed & /frame.jpg)"]
+        MAP["Interactive Leaflet Map (Satellite / Street + Hotspots)"]
+        CTRL["Boat & Mission Controls (/api/control -> Optional Webhook)"]
+        ANL["Real-Time Dual Chart, System Health & Impact Gauge"]
+    end
+
+    ESP --> ENG
+    CAM --> ENG
+    VID --> ENG
+    EX --> ENG
+    GPS --> HTTP
+    SYS --> HTTP
+    HTTP --> FEED
+    HTTP --> MAP
+    HTTP --> CTRL
+    HTTP --> ANL`,
 		challenges:
 			"Small floating fragments (<32² px at 640×640) represent 58% of annotations and 92.3% of missed detections, alongside CPU-only training constraints during development.",
 		image: null,

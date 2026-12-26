@@ -9,6 +9,7 @@ import {
 	List,
 	Star,
 	FolderGit2,
+	Undo2,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -31,7 +32,10 @@ const getRepoPath = (url) => {
 };
 
 const ProjectThumb = ({ project }) => {
-	const fallbackUrls = useMemo(() => getPreviewUrls(project.live), [project.live]);
+	const fallbackUrls = useMemo(
+		() => getPreviewUrls(project.live),
+		[project.live],
+	);
 	const [urlIndex, setUrlIndex] = useState(0);
 	const [loaded, setLoaded] = useState(false);
 
@@ -148,7 +152,8 @@ const ProjectsPage = () => {
 
 	const filtered = useMemo(() => {
 		if (activeFilter === "All") return projects;
-		if (activeFilter === "Featured") return projects.filter((p) => p.featured);
+		if (activeFilter === "Featured")
+			return projects.filter((p) => p.featured);
 		return projects.filter((p) => p.category === activeFilter);
 	}, [activeFilter]);
 
@@ -171,9 +176,13 @@ const ProjectsPage = () => {
 						to="/"
 						className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-[#181818] dark:hover:text-white transition-colors group"
 					>
-						<ArrowLeft
+						{/* <ArrowLeft
 							size={14}
 							className="group-hover:-translate-x-1 transition-transform"
+						/> */}
+						<Undo2
+							size={15}
+							className="transition-transform group-hover:-translate-x-1"
 						/>
 						Back to home
 					</Link>
@@ -239,10 +248,10 @@ const ProjectsPage = () => {
 
 					{/* List / Grid View Toggle */}
 					<div className="flex items-center gap-3">
-						<span className="hidden sm:inline text-xs font-semibold text-zinc-400 tabular-nums">
+						{/* <span className="hidden sm:inline text-xs font-semibold text-zinc-400 tabular-nums">
 							{filtered.length}{" "}
 							{filtered.length === 1 ? "project" : "projects"}
-						</span>
+						</span> */}
 						<div className="flex items-center gap-1 p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#1f1f1f]">
 							<button
 								type="button"
@@ -292,7 +301,9 @@ const ProjectsPage = () => {
 								<div className="flex items-center justify-between gap-3 mb-1.5">
 									<div className="flex items-center gap-2 min-w-0">
 										<h2
-											style={{ fontFamily: "'GeistSans', sans-serif" }}
+											style={{
+												fontFamily: "'GeistSans', sans-serif",
+											}}
 											className="text-base sm:text-lg font-bold tracking-tight text-[#181818] dark:text-white truncate group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors"
 										>
 											{project.title}
@@ -326,7 +337,9 @@ const ProjectsPage = () => {
 								<div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
 									<div className="flex flex-wrap items-center gap-2.5">
 										<h2
-											style={{ fontFamily: "'GeistSans', sans-serif" }}
+											style={{
+												fontFamily: "'GeistSans', sans-serif",
+											}}
 											className="text-lg sm:text-xl font-bold tracking-tight text-[#181818] dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors"
 										>
 											{project.title}
