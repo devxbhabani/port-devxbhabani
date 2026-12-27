@@ -722,7 +722,7 @@ export const projects = [
 			"MongoDB Atlas",
 		],
 		github: "https://github.com/devxbhabani/Spendly",
-		live: "https://spendly-woad.vercel.app",
+		// live: "https://spendly-woad.vercel.app",
 	},
 	{
 		id: 9,

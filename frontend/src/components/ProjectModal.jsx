@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Globe, Star, X } from "lucide-react";
+import { Globe, Lock, Star, X } from "lucide-react";
 
 export const GithubIcon = ({ size = 18 }) => (
 	<svg
@@ -194,57 +194,77 @@ export const ProjectModal = ({
 	</AnimatePresence>
 );
 
-export const PrivateRepoModal = ({ open, onClose }) => (
-	<AnimatePresence>
-		{open && (
-			<motion.div
-				initial={{ opacity: 0 }}
-				animate={{ opacity: 1 }}
-				exit={{ opacity: 0 }}
-				className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
-				onClick={(e) => {
-					e.stopPropagation();
-					onClose();
-				}}
-			>
+export const PrivateRepoModal = ({ open, onClose }) => {
+	useEffect(() => {
+		if (!open) return;
+		const handleKeyDown = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+	}, [open, onClose]);
+
+	return (
+		<AnimatePresence>
+			{open && (
 				<motion.div
-					initial={{ scale: 0.9, opacity: 0 }}
-					animate={{ scale: 1, opacity: 1 }}
-					exit={{ scale: 0.9, opacity: 0 }}
-					className="bg-white dark:bg-[#1f1f1f] rounded-3xl p-8 max-w-sm w-full shadow-2xl text-center relative border border-zinc-100 dark:border-zinc-800"
-					onClick={(e) => e.stopPropagation()}
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					exit={{ opacity: 0 }}
+					transition={{ duration: 0.16 }}
+					className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]"
+					onClick={(e) => {
+						e.stopPropagation();
+						onClose();
+					}}
 				>
-					<div className="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="28"
-							height="28"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2.5"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						>
-							<rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-							<path d="M7 11V7a5 5 0 0 1 10 0v4" />
-						</svg>
-					</div>
-					<h3 className="text-2xl font-black uppercase tracking-tighter text-[#181818] dark:text-white mb-2">
-						Repository Private
-					</h3>
-					<p className="text-zinc-500 dark:text-zinc-400 font-medium mb-8">
-						The source code for this project is currently private and
-						cannot be viewed publicly.
-					</p>
-					<button
-						onClick={onClose}
-						className="w-full py-4 bg-black dark:bg-white text-white dark:text-[#181818] font-bold tracking-widest uppercase rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+					<motion.div
+						role="dialog"
+						aria-modal="true"
+						aria-labelledby="private-repo-title"
+						initial={{ scale: 0.96, opacity: 0, y: 6 }}
+						animate={{ scale: 1, opacity: 1, y: 0 }}
+						exit={{ scale: 0.97, opacity: 0, y: 4 }}
+						transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+						style={{ fontFamily: "'GeistSans', sans-serif" }}
+						className="bg-white dark:bg-[#161616] rounded-2xl p-5 sm:p-6 max-w-[320px] w-full shadow-[0_24px_60px_rgba(0,0,0,0.45)] text-left relative border border-zinc-200 dark:border-zinc-800"
+						onClick={(e) => e.stopPropagation()}
 					>
-						Understood
-					</button>
+						<div className="flex items-start justify-between mb-3.5">
+							<div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/70 flex items-center justify-center text-zinc-700 dark:text-zinc-200">
+								<Lock size={16} strokeWidth={1.9} />
+							</div>
+							<button
+								onClick={onClose}
+								aria-label="Close dialog"
+								className="p-1 -mr-1 -mt-1 rounded-lg text-zinc-400 hover:text-[#181818] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer"
+							>
+								<X size={15} />
+							</button>
+						</div>
+
+						<h3
+							id="private-repo-title"
+							className="text-[15px] font-semibold tracking-tight text-[#181818] dark:text-white mb-1.5"
+						>
+							Repository is private
+						</h3>
+						<p className="text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400 mb-5">
+							The source code for this project is private and isn&apos;t
+							publicly accessible right now.
+						</p>
+
+						<div className="flex justify-end">
+							<button
+								onClick={onClose}
+								className="px-4 py-1.5 bg-[#181818] dark:bg-white text-white dark:text-[#181818] text-xs font-medium rounded-lg hover:opacity-90 transition-opacity cursor-pointer"
+							>
+								Got it
+							</button>
+						</div>
+					</motion.div>
 				</motion.div>
-			</motion.div>
-		)}
-	</AnimatePresence>
-);
+			)}
+		</AnimatePresence>
+	);
+};
