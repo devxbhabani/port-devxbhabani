@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const RADIUS = 10;
@@ -6,8 +6,10 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 const TableOfContentsSidebar = ({ sections = [] }) => {
 	const [activeId, setActiveId] = useState(sections[0]?.id || "");
-	const [progress, setProgress] = useState(0);
 	const [visible, setVisible] = useState(false);
+	const ringRef = useRef(null);
+	const trackRef = useRef(null);
+	const pctRef = useRef(null);
 
 	useEffect(() => {
 		setActiveId(sections[0]?.id || "");
@@ -16,14 +18,35 @@ const TableOfContentsSidebar = ({ sections = [] }) => {
 	useEffect(() => {
 		if (!sections.length) return;
 
-		const update = () => {
-			const scrollTop = window.scrollY;
+		let lastActive = sections[0].id;
+		let lastVisible = false;
+		let rafId;
+
+		const update = (scrollVal) => {
+			const scrollTop =
+				typeof scrollVal === "number" ? scrollVal : window.scrollY;
 			const docHeight =
 				document.documentElement.scrollHeight - window.innerHeight;
 			const pct =
 				docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-			setProgress(pct);
-			setVisible(scrollTop > 120);
+
+			if (ringRef.current) {
+				ringRef.current.style.strokeDashoffset = String(
+					CIRCUMFERENCE * (1 - pct),
+				);
+			}
+			if (trackRef.current) {
+				trackRef.current.style.height = `${pct * 100}%`;
+			}
+			if (pctRef.current) {
+				pctRef.current.textContent = `${Math.round(pct * 100)}%`;
+			}
+
+			const nextVisible = scrollTop > 120;
+			if (nextVisible !== lastVisible) {
+				lastVisible = nextVisible;
+				setVisible(nextVisible);
+			}
 
 			const triggerLine = scrollTop + window.innerHeight * 0.35;
 			let current = sections[0].id;
@@ -36,22 +59,23 @@ const TableOfContentsSidebar = ({ sections = [] }) => {
 					}
 				}
 			}
-			setActiveId(current);
+			if (current !== lastActive) {
+				lastActive = current;
+				setActiveId(current);
+			}
+		};
+
+		const onFrame = () => {
+			update(window.__lenis ? window.__lenis.scroll : window.scrollY);
+			rafId = requestAnimationFrame(onFrame);
 		};
 
 		update();
-		window.addEventListener("scroll", update, { passive: true });
-		window.addEventListener("resize", update, { passive: true });
-		return () => {
-			window.removeEventListener("scroll", update);
-			window.removeEventListener("resize", update);
-		};
+		rafId = requestAnimationFrame(onFrame);
+		return () => cancelAnimationFrame(rafId);
 	}, [sections]);
 
 	if (!sections.length) return null;
-
-	const strokeOffset = CIRCUMFERENCE * (1 - progress);
-	const percentText = `${Math.round(progress * 100)}%`;
 
 	const handleJump = (id) => {
 		setActiveId(id);
@@ -101,6 +125,7 @@ const TableOfContentsSidebar = ({ sections = [] }) => {
 									className="text-zinc-200 dark:text-zinc-800"
 								/>
 								<circle
+									ref={ringRef}
 									cx="13"
 									cy="13"
 									r={RADIUS}
@@ -109,25 +134,29 @@ const TableOfContentsSidebar = ({ sections = [] }) => {
 									strokeWidth="2.4"
 									strokeLinecap="round"
 									strokeDasharray={CIRCUMFERENCE}
-									strokeDashoffset={strokeOffset}
-									className="text-[#181818] dark:text-white transition-[stroke-dashoffset] duration-100 ease-out"
+									strokeDashoffset={CIRCUMFERENCE}
+									className="text-[#181818] dark:text-white"
 								/>
 							</svg>
 							<span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
 								On this page
 							</span>
 						</div>
-						<span className="text-[10px] font-semibold tabular-nums text-zinc-400">
-							{percentText}
+						<span
+							ref={pctRef}
+							className="text-[10px] font-semibold tabular-nums text-zinc-400"
+						>
+							0%
 						</span>
 					</div>
 
 					{/* Vertical Progress Track + Section Links */}
 					<div className="relative pl-4">
 						<div className="absolute left-0 top-1 bottom-1 w-[1.5px] rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-							<motion.div
+							<div
+								ref={trackRef}
 								className="w-full bg-[#181818] dark:bg-white rounded-full origin-top"
-								style={{ height: `${Math.round(progress * 100)}%` }}
+								style={{ height: "0%" }}
 							/>
 						</div>
 

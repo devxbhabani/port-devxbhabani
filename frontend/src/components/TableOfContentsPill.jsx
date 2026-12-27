@@ -7,9 +7,9 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const TableOfContentsPill = ({ sections = [] }) => {
 	const [open, setOpen] = useState(false);
 	const [activeId, setActiveId] = useState(sections[0]?.id || "");
-	const [progress, setProgress] = useState(0);
 	const [visible, setVisible] = useState(false);
 	const containerRef = useRef(null);
+	const ringRef = useRef(null);
 
 	// Reset active section when navigating to another project
 	useEffect(() => {
@@ -17,18 +17,34 @@ const TableOfContentsPill = ({ sections = [] }) => {
 		setOpen(false);
 	}, [sections]);
 
-	// Track scroll progress & active section smoothly
+	// Track scroll progress directly on the SVG ring every frame (60-120fps, zero lag)
 	useEffect(() => {
 		if (!sections.length) return;
 
-		const update = () => {
-			const scrollTop = window.scrollY;
+		let lastActive = sections[0].id;
+		let lastVisible = false;
+		let rafId;
+
+		const update = (scrollVal) => {
+			const scrollTop =
+				typeof scrollVal === "number" ? scrollVal : window.scrollY;
 			const docHeight =
 				document.documentElement.scrollHeight - window.innerHeight;
 			const pct =
 				docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-			setProgress(pct);
-			setVisible(scrollTop > 120);
+
+			// Direct DOM update for real-time ring tracking without React re-render lag
+			if (ringRef.current) {
+				ringRef.current.style.strokeDashoffset = String(
+					CIRCUMFERENCE * (1 - pct),
+				);
+			}
+
+			const nextVisible = scrollTop > 120;
+			if (nextVisible !== lastVisible) {
+				lastVisible = nextVisible;
+				setVisible(nextVisible);
+			}
 
 			const triggerLine = scrollTop + window.innerHeight * 0.35;
 			let current = sections[0].id;
@@ -41,16 +57,20 @@ const TableOfContentsPill = ({ sections = [] }) => {
 					}
 				}
 			}
-			setActiveId(current);
+			if (current !== lastActive) {
+				lastActive = current;
+				setActiveId(current);
+			}
+		};
+
+		const onFrame = () => {
+			update(window.__lenis ? window.__lenis.scroll : window.scrollY);
+			rafId = requestAnimationFrame(onFrame);
 		};
 
 		update();
-		window.addEventListener("scroll", update, { passive: true });
-		window.addEventListener("resize", update, { passive: true });
-		return () => {
-			window.removeEventListener("scroll", update);
-			window.removeEventListener("resize", update);
-		};
+		rafId = requestAnimationFrame(onFrame);
+		return () => cancelAnimationFrame(rafId);
 	}, [sections]);
 
 	// Close on outside click or Escape key
@@ -77,7 +97,6 @@ const TableOfContentsPill = ({ sections = [] }) => {
 	if (!sections.length) return null;
 
 	const activeSection = sections.find((s) => s.id === activeId) || sections[0];
-	const strokeOffset = CIRCUMFERENCE * (1 - progress);
 
 	const handleJump = (id) => {
 		setActiveId(id);
@@ -203,6 +222,7 @@ const TableOfContentsPill = ({ sections = [] }) => {
 								className="text-zinc-200 dark:text-zinc-700"
 							/>
 							<circle
+								ref={ringRef}
 								cx="13"
 								cy="13"
 								r={RADIUS}
@@ -211,8 +231,8 @@ const TableOfContentsPill = ({ sections = [] }) => {
 								strokeWidth="2.2"
 								strokeLinecap="round"
 								strokeDasharray={CIRCUMFERENCE}
-								strokeDashoffset={strokeOffset}
-								className="text-[#181818] dark:text-white transition-[stroke-dashoffset] duration-100 ease-out"
+								strokeDashoffset={CIRCUMFERENCE}
+								className="text-[#181818] dark:text-white"
 							/>
 						</svg>
 					</button>
