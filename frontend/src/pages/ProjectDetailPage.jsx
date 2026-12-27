@@ -15,6 +15,7 @@ import {
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import MermaidDiagram from "../components/MermaidDiagram";
+import TableOfContentsPill from "../components/TableOfContentsPill";
 import { GithubIcon, PrivateRepoModal } from "../components/ProjectModal";
 import { useGithubRepoCheck } from "../hooks/useGithubRepoCheck";
 import { projects } from "../data/projects";
@@ -35,6 +36,36 @@ const ProjectDetailPage = () => {
 		projectIndex >= 0 && projectIndex < projects.length - 1
 			? projects[projectIndex + 1]
 			: null;
+
+	const tocSections = useMemo(() => {
+		if (!project) return [];
+		const list = [];
+		if (project.atAGlance?.length) {
+			list.push({ id: "section-at-a-glance", label: "At a glance" });
+		}
+		if (project.overview) {
+			list.push({ id: "section-overview", label: "Overview" });
+		}
+		if (project.problem?.length) {
+			list.push({ id: "section-problem", label: "The problem" });
+		}
+		if (project.highlights?.length) {
+			list.push({ id: "section-highlights", label: "Highlights" });
+		}
+		if (project.mermaid || project.architecture?.length) {
+			list.push({ id: "section-architecture", label: "Architecture" });
+		}
+		if (project.challenges) {
+			list.push({
+				id: "section-challenges",
+				label: "Technical challenge",
+			});
+		}
+		if (project.tags?.length) {
+			list.push({ id: "section-stack", label: "Tech stack" });
+		}
+		return list;
+	}, [project]);
 
 	useEffect(() => {
 		if (privateModal) {
@@ -217,7 +248,10 @@ const ProjectDetailPage = () => {
 
 				{/* At a glance (hairline border-y row, no boxes) */}
 				{project.atAGlance && project.atAGlance.length > 0 && (
-					<section className="mt-12 sm:mt-14">
+					<section
+						id="section-at-a-glance"
+						className="mt-12 sm:mt-14 scroll-mt-28"
+					>
 						<h2 className="mb-4 text-[22px] font-medium tracking-tight text-[#181818] dark:text-white">
 							At a glance
 						</h2>
@@ -240,7 +274,10 @@ const ProjectDetailPage = () => {
 				)}
 
 				{/* Overview */}
-				<section className="mt-12 sm:mt-14">
+				<section
+					id="section-overview"
+					className="mt-12 sm:mt-14 scroll-mt-28"
+				>
 					<h2 className="mb-4 text-[22px] font-medium tracking-tight text-[#181818] dark:text-white">
 						Overview
 					</h2>
@@ -261,7 +298,10 @@ const ProjectDetailPage = () => {
 
 				{/* The problem */}
 				{project.problem && project.problem.length > 0 && (
-					<section className="mt-12 sm:mt-14">
+					<section
+						id="section-problem"
+						className="mt-12 sm:mt-14 scroll-mt-28"
+					>
 						<h2 className="mb-4 text-[22px] font-medium tracking-tight text-[#181818] dark:text-white">
 							The problem
 						</h2>
@@ -280,7 +320,10 @@ const ProjectDetailPage = () => {
 
 				{/* Highlights (clean borderless 2-col <dl>) */}
 				{project.highlights && project.highlights.length > 0 && (
-					<section className="mt-12 sm:mt-14">
+					<section
+						id="section-highlights"
+						className="mt-12 sm:mt-14 scroll-mt-28"
+					>
 						<h2 className="mb-4 text-[22px] font-medium tracking-tight text-[#181818] dark:text-white">
 							Highlights
 						</h2>
@@ -300,8 +343,12 @@ const ProjectDetailPage = () => {
 				)}
 
 				{/* Architecture */}
-				{(project.mermaid || (project.architecture && project.architecture.length > 0)) && (
-					<section className="mt-12 sm:mt-14">
+				{(project.mermaid ||
+					(project.architecture && project.architecture.length > 0)) && (
+					<section
+						id="section-architecture"
+						className="mt-12 sm:mt-14 scroll-mt-28"
+					>
 						<h2 className="mb-4 text-[22px] font-medium tracking-tight text-[#181818] dark:text-white">
 							Architecture
 						</h2>
@@ -334,7 +381,10 @@ const ProjectDetailPage = () => {
 
 				{/* Technical challenge */}
 				{project.challenges && (
-					<section className="mt-12 sm:mt-14">
+					<section
+						id="section-challenges"
+						className="mt-12 sm:mt-14 scroll-mt-28"
+					>
 						<h2 className="mb-4 text-[22px] font-medium tracking-tight text-[#181818] dark:text-white">
 							Technical challenge
 						</h2>
@@ -345,7 +395,10 @@ const ProjectDetailPage = () => {
 				)}
 
 				{/* Tech stack */}
-				<section className="mt-12 sm:mt-14 pb-12 border-b border-zinc-200 dark:border-zinc-800">
+				<section
+					id="section-stack"
+					className="mt-12 sm:mt-14 pb-12 border-b border-zinc-200 dark:border-zinc-800 scroll-mt-28"
+				>
 					<h2 className="mb-4 text-[22px] font-medium tracking-tight text-[#181818] dark:text-white">
 						Tech stack
 					</h2>
@@ -362,11 +415,10 @@ const ProjectDetailPage = () => {
 					{project.repoPrivate && (
 						<p className="mt-6 text-xs text-zinc-400 flex items-center gap-1.5">
 							<Lock size={12} />
-							This repository is currently private — showing curated
-							project notes. You can edit them directly in{" "}
-							<code className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+							This repository is currently private
+							{/* <code className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
 								src/data/projects.js
-							</code>
+							</code> */}
 							.
 						</p>
 					)}
@@ -416,6 +468,8 @@ const ProjectDetailPage = () => {
 			</main>
 
 			<Footer />
+
+			<TableOfContentsPill sections={tocSections} />
 
 			<PrivateRepoModal
 				open={privateModal}

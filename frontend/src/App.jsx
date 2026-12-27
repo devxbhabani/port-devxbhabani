@@ -20,6 +20,7 @@ import ThemeToggle from "./components/ThemeToggle";
 import CustomCursor from "./components/CustomCursor";
 import ProjectsPage from "./pages/ProjectsPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
+import GalleryPage from "./pages/GalleryPage";
 import { ThemeProvider } from "./context/ThemeContext";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
@@ -89,6 +90,7 @@ function App() {
 						<Route path="/" element={<HomePage />} />
 						<Route path="/projects" element={<ProjectsPage />} />
 						<Route path="/projects/:slug" element={<ProjectDetailPage />} />
+						<Route path="/gallery" element={<GalleryPage />} />
 						<Route path="*" element={<Navigate to="/" replace />} />
 					</Routes>
 

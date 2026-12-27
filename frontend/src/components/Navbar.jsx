@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 const Navbar = () => {
 	const { pathname } = useLocation();
 	const onProjectsPage = pathname.startsWith("/projects");
+	const onGalleryPage = pathname.startsWith("/gallery");
 
 	const linkClass = (active = false) =>
 		`text-xs md:text-sm font-bold transition-colors uppercase tracking-widest whitespace-nowrap ${
@@ -20,7 +21,7 @@ const Navbar = () => {
 			transition={{ duration: 0.8, delay: 0.2 }}
 			className="absolute top-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-5 sm:gap-7 md:gap-12 px-6 sm:px-8 py-4 rounded-full bg-white dark:bg-[#1f1f1f]/90 dark:backdrop-blur-md border border-zinc-200 dark:border-zinc-800 shadow-md transition-colors duration-300"
 		>
-			<Link to="/#home" className={linkClass(pathname === "/")}>
+			<Link to="/" className={linkClass(pathname === "/")}>
 				HOME
 			</Link>
 			<Link to="/#about" className={linkClass(false)}>
@@ -36,6 +37,9 @@ const Navbar = () => {
 			</a>
 			<Link to="/projects" className={linkClass(onProjectsPage)}>
 				PROJECTS
+			</Link>
+			<Link to="/gallery" className={linkClass(onGalleryPage)}>
+				GALLERY
 			</Link>
 			<Link to="/#contact" className={linkClass(false)}>
 				GET IN TOUCH
