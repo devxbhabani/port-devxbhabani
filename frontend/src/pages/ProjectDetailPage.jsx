@@ -5,7 +5,6 @@ import {
 	ArrowLeft,
 	ArrowRight,
 	Check,
-	FolderGit2,
 	Globe,
 	Lock,
 	Share2,
@@ -15,6 +14,7 @@ import {
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import MermaidDiagram from "../components/MermaidDiagram";
+import ProjectBannerFrame from "../components/ProjectBannerFrame";
 import TableOfContentsPill from "../components/TableOfContentsPill";
 import { GithubIcon, PrivateRepoModal } from "../components/ProjectModal";
 import { useGithubRepoCheck } from "../hooks/useGithubRepoCheck";
@@ -91,11 +91,6 @@ const ProjectDetailPage = () => {
 			// Ignore clipboard failures
 		}
 	};
-
-	const repoPath =
-		project.github && project.github !== "#"
-			? project.github.replace(/^https?:\/\/(www\.)?/, "")
-			: "";
 
 	return (
 		<div className="min-h-screen bg-white dark:bg-[#181818] text-[#181818] dark:text-white transition-colors duration-300 flex flex-col">
@@ -212,38 +207,7 @@ const ProjectDetailPage = () => {
 					transition={{ duration: 0.45, delay: 0.08 }}
 					className="mt-10 xl:-mx-16"
 				>
-					<div className="overflow-hidden rounded-2xl ring-1 ring-[#181818]/10 dark:ring-white/10 shadow-sm bg-zinc-100 dark:bg-[#222222]">
-						{project.image ? (
-							<img
-								src={project.image}
-								alt={project.title}
-								className="block w-full h-auto max-h-[520px] object-cover object-top"
-							/>
-						) : (
-							<div className="aspect-[16/9] w-full bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-200/70 dark:from-[#262626] dark:via-[#1e1e1e] dark:to-[#141414] flex flex-col items-center justify-center p-8">
-								<div className="w-full h-full rounded-xl border border-zinc-200 dark:border-zinc-700/70 bg-white/80 dark:bg-[#181818]/90 shadow-lg flex flex-col overflow-hidden">
-									<div className="flex items-center gap-1.5 px-4 py-3 border-b border-zinc-100 dark:border-zinc-800">
-										<span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-										<span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-										<span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-										<span className="ml-2 text-xs font-medium text-zinc-400 truncate">
-											{repoPath}
-										</span>
-									</div>
-									<div className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-3">
-										<FolderGit2
-											size={34}
-											className="text-zinc-400 dark:text-zinc-500"
-											strokeWidth={1.5}
-										/>
-										<span className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#181818] dark:text-white">
-											{project.title}
-										</span>
-									</div>
-								</div>
-							</div>
-						)}
-					</div>
+					<ProjectBannerFrame project={project} />
 				</motion.figure>
 
 				{/* At a glance (hairline border-y row, no boxes) */}

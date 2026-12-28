@@ -8,105 +8,20 @@ import {
 	LayoutGrid,
 	List,
 	Star,
-	FolderGit2,
 	Undo2,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ProjectBannerFrame from "../components/ProjectBannerFrame";
 import { GithubIcon, PrivateRepoModal } from "../components/ProjectModal";
 import { useGithubRepoCheck } from "../hooks/useGithubRepoCheck";
 import { projects } from "../data/projects";
 
 const FILTERS = ["All", "Featured", "Full-Stack", "AI / ML", "Tools"];
 
-const getPreviewUrls = (live) => {
-	if (!live || live === "#") return [];
-	return [
-		`https://api.microlink.io/?url=${encodeURIComponent(live)}&screenshot=true&meta=false&embed=screenshot.url`,
-	];
-};
-
-const getRepoPath = (url) => {
-	if (!url || url === "#") return "";
-	return url.replace(/^https?:\/\/(www\.)?/, "");
-};
-
-const ProjectThumb = ({ project }) => {
-	const fallbackUrls = useMemo(
-		() => getPreviewUrls(project.live),
-		[project.live],
-	);
-	const [urlIndex, setUrlIndex] = useState(0);
-	const [loaded, setLoaded] = useState(false);
-
-	// Use local/custom image first, then auto-screenshot live site, else clean repo preview
-	const activeSrc = project.image || fallbackUrls[urlIndex] || null;
-	const showFallbackCard = !activeSrc;
-
-	return (
-		<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-[#222222] border border-zinc-200/80 dark:border-zinc-800 mb-3.5">
-			{showFallbackCard ? (
-				<div className="absolute inset-0 bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-200/70 dark:from-[#262626] dark:via-[#1e1e1e] dark:to-[#141414] flex flex-col items-center justify-center p-6">
-					<div className="w-full h-full rounded-xl border border-zinc-200/90 dark:border-zinc-700/70 bg-white/80 dark:bg-[#181818]/90 shadow-lg flex flex-col overflow-hidden group-hover:scale-[1.02] transition-transform duration-500">
-						{/* Subtle window dots */}
-						<div className="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-zinc-100 dark:border-zinc-800">
-							<span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-							<span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-							<span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-							<span className="ml-2 text-[10px] font-medium text-zinc-400 truncate">
-								{getRepoPath(project.github)}
-							</span>
-						</div>
-						<div className="flex-1 flex flex-col items-center justify-center px-5 text-center gap-2">
-							<FolderGit2
-								size={26}
-								className="text-zinc-400 dark:text-zinc-500"
-								strokeWidth={1.6}
-							/>
-							<span
-								style={{ fontFamily: "'GeistSans', sans-serif" }}
-								className="text-lg sm:text-xl font-bold tracking-tight text-[#181818] dark:text-white"
-							>
-								{project.title}
-							</span>
-							<div className="flex flex-wrap justify-center gap-1.5 mt-1">
-								{project.tags.slice(0, 3).map((tag) => (
-									<span
-										key={tag}
-										className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400"
-									>
-										{tag}
-									</span>
-								))}
-							</div>
-						</div>
-					</div>
-				</div>
-			) : (
-				<>
-					{!loaded && (
-						<div className="absolute inset-0 bg-gradient-to-r from-zinc-100 via-zinc-200/70 to-zinc-100 dark:from-[#202020] dark:via-[#2a2a2a] dark:to-[#202020] animate-pulse" />
-					)}
-					<img
-						key={activeSrc}
-						src={activeSrc}
-						alt={project.title}
-						onLoad={() => setLoaded(true)}
-						onError={() => {
-							setLoaded(false);
-							if (!project.image) {
-								setUrlIndex((i) => i + 1);
-							}
-						}}
-						className={`w-full h-full object-cover object-top group-hover:scale-[1.03] transition-all duration-500 ${
-							loaded ? "opacity-100" : "opacity-0"
-						}`}
-					/>
-				</>
-			)}
-		</div>
-	);
-};
+const ProjectThumb = ({ project }) => (
+	<ProjectBannerFrame project={project} compact className="mb-3.5" />
+);
 
 const StatusBadge = ({ status }) => {
 	if (status === "Featured") {

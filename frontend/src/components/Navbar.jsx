@@ -24,9 +24,9 @@ const Navbar = () => {
 			<Link to="/" className={linkClass(pathname === "/")}>
 				HOME
 			</Link>
-			<Link to="/#about" className={linkClass(false)}>
+			{/* <Link to="/#about" className={linkClass(false)}>
 				ME
-			</Link>
+			</Link> */}
 			<a
 				href="/resume.pdf"
 				target="_blank"

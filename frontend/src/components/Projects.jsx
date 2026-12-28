@@ -2,9 +2,10 @@ import React, { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Globe, Star } from "lucide-react";
+import ProjectBannerFrame from "./ProjectBannerFrame";
 import { GithubIcon, PrivateRepoModal } from "./ProjectModal";
 import { useGithubRepoCheck } from "../hooks/useGithubRepoCheck";
-import { projects, featuredProjects } from "../data/projects";
+import { featuredProjects } from "../data/projects";
 
 const Projects = () => {
 	const navigate = useNavigate();
@@ -72,54 +73,11 @@ const Projects = () => {
 							data-cursor="arrow"
 							onClick={() => navigate(`/projects/${project.slug}`)}
 						>
-							<div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900 mb-4 group-hover:shadow-2xl transition-all duration-500">
-								<div className="absolute inset-0 bg-zinc-800 flex items-center justify-center overflow-hidden">
-									<h3 className="text-3xl font-black text-zinc-700 opacity-20 uppercase tracking-tighter scale-150 rotate-12 transition-transform duration-700 group-hover:scale-110">
-										{project.title}
-									</h3>
-								</div>
-
-								<img
-									src={project.image}
-									alt={project.title}
-									className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-								/>
-
-								<div className="absolute top-4 left-4 z-20 flex gap-2">
-									<span className="px-2.5 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-bold text-[#181818] uppercase tracking-widest">
-										{project.year}
-									</span>
-								</div>
-								<div className="absolute top-4 right-4 z-20 flex gap-2">
-									{project.github !== "#" && (
-										<button
-											onClick={(e) =>
-												handleGithubClick(e, project.github)
-											}
-											className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-[#181818] hover:bg-black hover:text-white transition-all shadow-lg cursor-pointer"
-										>
-											{checkingRepo === project.github ? (
-												<div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-											) : (
-												<GithubIcon />
-											)}
-										</button>
-									)}
-									{project.live !== "#" && (
-										<a
-											href={project.live}
-											target="_blank"
-											rel="noreferrer"
-											onClick={(e) => e.stopPropagation()}
-											className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-[#181818] hover:bg-black hover:text-white transition-all shadow-lg"
-										>
-											<Globe size={16} />
-										</a>
-									)}
-								</div>
-
-								<div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500" />
-							</div>
+							<ProjectBannerFrame
+								project={project}
+								compact
+								className="mb-4 group-hover:shadow-xl transition-shadow duration-500"
+							/>
 							<div className="flex flex-col flex-1">
 								<div className="flex items-center justify-between gap-2 mb-1.5">
 									<div className="flex items-center gap-2 min-w-0">
@@ -131,11 +89,14 @@ const Projects = () => {
 											Featured
 										</span>
 									</div>
+									<span className="text-xs font-medium text-zinc-400 tabular-nums shrink-0">
+										{project.year}
+									</span>
 								</div>
-								<p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium leading-relaxed line-clamp-2 mb-4">
+								<p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium leading-relaxed line-clamp-2 mb-3.5">
 									{project.desc}
 								</p>
-								<div className="flex flex-wrap gap-1.5 mt-auto">
+								<div className="flex flex-wrap gap-1.5 mb-4">
 									{project.tags.map((tag) => (
 										<span
 											key={tag}
@@ -144,6 +105,35 @@ const Projects = () => {
 											{tag}
 										</span>
 									))}
+								</div>
+								<div className="flex items-center gap-2 mt-auto pt-1">
+									{project.github !== "#" && (
+										<button
+											onClick={(e) =>
+												handleGithubClick(e, project.github)
+											}
+											className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-[#1f1f1f] text-[11px] font-bold uppercase tracking-wider text-[#181818] dark:text-zinc-200 hover:bg-[#181818] hover:text-white hover:border-[#181818] dark:hover:bg-white dark:hover:text-[#181818] dark:hover:border-white transition-colors cursor-pointer"
+										>
+											{checkingRepo === project.github ? (
+												<div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
+											) : (
+												<GithubIcon size={13} />
+											)}
+											GitHub
+										</button>
+									)}
+									{project.live !== "#" && (
+										<a
+											href={project.live}
+											target="_blank"
+											rel="noreferrer"
+											onClick={(e) => e.stopPropagation()}
+											className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-[#1f1f1f] text-[11px] font-bold uppercase tracking-wider text-[#181818] dark:text-zinc-200 hover:bg-[#181818] hover:text-white hover:border-[#181818] dark:hover:bg-white dark:hover:text-[#181818] dark:hover:border-white transition-colors"
+										>
+											<Globe size={13} />
+											Live
+										</a>
+									)}
 								</div>
 							</div>
 						</motion.div>
