@@ -19,6 +19,11 @@
     scroll-behavior: smooth;
   }
 
+  ::selection {
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+
   @media (pointer: fine) {
     html.custom-cursor-active,
     html.custom-cursor-active * {
